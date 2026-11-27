@@ -36,8 +36,9 @@ function roll(el,from,to){if(!el)return;const t0=performance.now(),d=600;el.clas
 /* ================= HOME ================= */
 const DEMO=[["sal","fecl3","Sodium salicylate","FeCl₃ → violet"],["ace","naco3","Acetic acid","Na₂CO₃ → effervescence"],["eta","water","Ethyl acetate","H₂O → two layers"],["ben","fecl3","Sodium benzoate","FeCl₃ → buff ppt"],["cit","fecl3","Citric acid","FeCl₃ + water bath → dark yellow"],["ani","litmus","Aniline sulphate","Blue litmus → red"],["glu","sodaH","Glucose","Sodalime, hot → burnt sugar"]];let demoI=0;
 function demo(){const el=$("#heroScene");if(!el||!$("#home").classList.contains("on"))return;const [s,t,n,c]=DEMO[demoI++%DEMO.length];el.innerHTML=VIS.render(OUT[R[s][t]].v,{pour:!!DROPC[t],drop:DROPC[t]})+`<div class="cap"><b>${n}</b><span class="lab" style="color:var(--ink)">${c}</span></div>`}
-function renderHome(){if(!renderHome.t){demo();renderHome.t=setInterval(demo,3200)}const m=STORE.d.mastered;$$(".mode[data-b]").forEach(m=>{if(!m.querySelector(".bot"))m.insertAdjacentHTML("afterbegin",BOT(m.dataset.b))});$("#rack").innerHTML=ORDER.map(s=>`<span class="vial ${m[s]?"m":""}" style="--c:${CAP[s]}" title="${SAMPLES[s].n}"><i></i></span>`).join("");
- const n=Object.keys(m).length;$("#prog").innerHTML=`<b>${n}</b> / 13 أتقنتهم`;$("#certBtn").hidden=n<13;$("#progTxt").textContent=n?`أتقنت ${n} سامبل من 13`:"لسه مبدأتش: أول سامبل تتقنه هينوّر هنا";}
+function renderHome(){if(!renderHome.t){demo();renderHome.t=setInterval(demo,3200)}
+ {const C=camp();const b=$("#startBtn");if(b)b.lastChild.textContent=C.i===0?" ابدأ الرحلة: 13 مجهول":C.i>=13?" شوف نتيجة رحلتك":` كمّل: حالة ${C.i+1} من 13`}const m=STORE.d.mastered;$$(".mode[data-b]").forEach(m=>{if(!m.querySelector(".bot"))m.insertAdjacentHTML("afterbegin",BOT(m.dataset.b))});$("#rack").innerHTML=ORDER.map(s=>`<span class="vial ${m[s]?"m":""}" style="--c:${CAP[s]}" title="${SAMPLES[s].n}"><i></i></span>`).join("");
+ const n=Object.keys(m).length;$("#prog").innerHTML=`<b>${n}</b> / 13 أتقنتهم`;$("#certBtn").hidden=n<13&&!(STORE.d.camp&&STORE.d.camp.i>=13);$("#progTxt").textContent=n?`أتقنت ${n} سامبل من 13`:"لسه مبدأتش: أول سامبل تتقنه هينوّر هنا";}
 /* ================= LIVE REPORT (writes itself as you test) ================= */
 const NB=[["look","Condition / Colour"],["smell","Odor"],["water","H₂O"],["litmus","Litmus paper"],["cuso4","Anhydrous CuSO₄"],["alk","NaOH / Na₂CO₃ / HCl"],["sodaC","Sodalime, cold"],["sodaH","Sodalime, hot"],["naco3","Action of Na₂CO₃"],["fecl3","Action of FeCl₃"],["elem","Element test"]];
 function notebookHTML(s,done,fresh){const rows=NB.filter(([t])=>done.includes(t)).map(([t,l])=>{const o=OUT[R[s][t]];let w=o.w.startsWith("(")?"— leave blank —":o.w.replace(/(^|· )[^·:]+?:\s*/g,"$1");return `<div class="nr ${t===fresh?"new":""}"><span class="nl">${l}</span><span class="nv">${w}</span></div>`}).join("");
@@ -51,11 +52,21 @@ function choices(c,done){const all=[];TESTS.forEach((T0,i)=>{const t=T0.id;if(do
  for(const x of order){if(out.length>=3)break;if(!out.some(y=>y.t===x.t))out.push(x)}return out}
 function choicesHTML(c,done){const ch=choices(c,done);if(!ch.length)return `<div class="nx-empty">مفيش أداة تانية بتفرّق. اختار السامبل من لوحة الأدلة.</div>`;
  const TG={order:'<span class="tag t2">الخطوة الجاية في الاسكيما</span>',best:'<span class="tag">الأسرع</span>',both:'<span class="tag">الخطوة الجاية في الاسكيما · والأسرع</span>'};
- return ch.map((x,j)=>`<button class="choice ${j===0?"best":""}" data-t="${x.t}">${BOT(x.t)}<span class="cb"><span class="ct">${T(x.t).t}${TG[x.tag]||""}</span><span class="cw">${WHYNOW[x.t]}</span><span class="cn2">بتقسم الـ ${c.length} لـ ${x.n} ${x.n>2?"مجموعات":"مجموعتين"}</span></span></button>`).join("")}
+ const lite=MY.lv&&MY.lv.n===2;
+ return ch.map((x,j)=>`<button class="choice ${j===0&&!lite?"best":""} ${lite?"lite":""}" data-t="${x.t}">${BOT(x.t)}<span class="cb"><span class="ct">${T(x.t).t}${lite?"":(TG[x.tag]||"")}</span><span class="cw">${WHYNOW[x.t]}</span><span class="cn2">بتقسم الـ ${c.length} لـ ${x.n} ${x.n>2?"مجموعات":"مجموعتين"}</span></span></button>`).join("")}
 /* ================= MODE 1: MYSTERY ================= */
 const MY={};
-function startMystery(force){closeModal();const pool=ORDER.filter(s=>!STORE.d.mastered[s]);const list=pool.length?pool:ORDER;let s=force;if(!s){do{s=list[Math.floor(Math.random()*list.length)]}while(list.length>1&&s===MY.s)}
- Object.assign(MY,{s,obs:[],done:[],cands:[...ORDER],hints:0,wrong:0,last:null,hint:null,solved:false,trail:[],score:null});go("mystery");drawMystery()}
+/* ================= CAMPAIGN: 13 unknowns in a row, three levels ================= */
+const LV=[{n:1,name:"تدريب",en:"Guided",from:0,desc:"الاختيارات الذكية ظاهرة، وجنب كل واحد سبب استخدامه."},{n:2,name:"متوسط",en:"Lighter guidance",from:4,desc:"الاختيارات ظاهرة بأسمائها بس، والسبب عليك انت."},{n:3,name:"زي الامتحان",en:"Exam mode",from:9,desc:"مفيش اختيارات جاهزة. الرف كامل قدامك، وانت اللي تختار زي المعمل بالظبط."}];
+function camp(){const d=STORE.d;if(!d.camp||!Array.isArray(d.camp.order)||d.camp.order.length!==13)d.camp={order:shuffle(ORDER),i:0,res:[]};return d.camp}
+function level(i){return [...LV].reverse().find(l=>i>=l.from)}
+function startMystery(force){closeModal();let s=force,ci=null;
+ if(!s){const C=camp();if(C.i>=13){campDone();return}s=C.order[C.i];ci=C.i}
+ const lv=ci===null?LV[0]:level(ci);
+ Object.assign(MY,{s,ci,lv,obs:[],done:[],cands:[...ORDER],hints:0,wrong:0,last:null,hint:null,solved:false,trail:[],score:null,showOut:false,code:ci===null?"#"+Math.floor(100+Math.random()*900):"#"+String(ci+1).padStart(2,"0")});
+ go("mystery");$("#mShelfD").open=lv.n===3;drawMystery();
+ if(ci!==null&&LV.some(l=>l.from===ci)&&ci>0)setTimeout(()=>modal(`<div class="mhead"><div class="ring" style="--c:#6d97ff">${I("bolt")}</div><span class="lab">Level ${lv.n} · ${lv.en}</span><h2>مستوى جديد: ${lv.name}</h2><p class="muted" style="margin-top:8px">${lv.desc}</p></div><div class="row" style="justify-content:center"><button class="btn pri" onclick="closeModal()">يلا ${I("arrow")}</button></div>`),350)}
+function campStrip(){const C=camp();return `<div class="cstrip">${C.order.map((s,i)=>{const r=C.res[i];return `<span class="cv ${r?"done":""} ${i===MY.ci?"cur":""}" style="--c:${r?CAP[s]:"#3a474e"}" title="${r?SAMPLES[s].n:"حالة "+(i+1)}"><i></i></span>`}).join("")}</div>`}
 function trailHTML(big){if(!MY.trail.length)return "";return `<div class="trail ${big?"big":""}"><b>13</b>${MY.trail.map(([t,n])=>`<i title="${T(t).t}">${I(t)}</i><b class="${n===1?"one":""}">${n}</b>`).join("")}</div>`}
 function drawMystery(){const c=MY.cands.length;
  $("#mStage").innerHTML=MY.last?resultHTML(MY.s,MY.last,MY.anim):`<div class="stage"><div class="sceneBox">${VIS.render({type:"unknown"})}</div><div class="obs"><span class="lab">Unknown sample ${MY.code}</span><div class="see">أنبوبة مجهولة قدامك</div><div class="why">${I("brain")}<span>ابدأ من <b>«الخطوة الجاية»</b> تحت: اختار تجربة من الاختيارات. كل نتيجة هتشطب من لوحة الأدلة السامبلات اللي متنفعش، لحد ما يفضل سامبل واحد.</span></div></div></div>`;
@@ -63,6 +74,8 @@ function drawMystery(){const c=MY.cands.length;
  $("#mShelf").innerHTML=shelfHTML(MY.done,MY.hint);
  $("#mNext").innerHTML=MY.solved?"":(c===1?`<div class="nx-empty ok">فاضل احتمال واحد: <b>${E(SAMPLES[MY.cands[0]].n)}</b>. دوس على الكارت بتاعه في اللوحة عشان تأكّد، أو دوس هنا.</div><button class="btn pri" style="margin-top:10px" id="mConfirm">${I("check")} أكّد إنه ${E(SAMPLES[MY.cands[0]].n)}</button>`:choicesHTML(MY.cands,MY.done));
  $("#mStepNo").textContent=MY.done.length+1;
+ $("#mCase").innerHTML=MY.ci===null?`<span class="pill">تدريب حر</span>`:`<span class="pill">حالة <b>${MY.ci+1}</b> من 13</span><span class="pill lvp">مستوى ${MY.lv.n} · ${MY.lv.name}</span>`;$("#mStrip").innerHTML=MY.ci===null?"":campStrip();
+ $(".nextP").style.display=MY.lv.n===3&&!MY.solved&&MY.cands.length>1?"none":"";
  $("#mNote").innerHTML=notebookHTML(MY.s,MY.done,MY.anim2?MY.last:null);MY.anim2=false;
  $$("#mNext .choice").forEach(b=>b.onclick=()=>runMystery(b.dataset.t,b));const cf=$("#mConfirm");if(cf)cf.onclick=()=>guess(MY.cands[0]);
  $("#mBoardWrap").classList.toggle("showOut",!!MY.showOut);
@@ -95,16 +108,16 @@ function guess(s){if(MY.solved)return;
  MY.wrong++;SND.bad();const el=$(`#mBoard .spec[data-s="${s}"]`);el.classList.add("wrong");setTimeout(()=>el.classList.remove("wrong"),500);
  const b=Engine.best([s,MY.s],[...MY.done]);toast(`مش هو. ${b?`فيه أداة بتفرّق بينه وبين السامبل بتاعك: <b>${T(b).t}</b>.`:""}`,"warn",4200)}
 function win(){MY.solved=true;SND.win();drawMystery();const par=Engine.par(MY.s),n=MY.done.length;MY.score={n,par};
- setTimeout(()=>modal(`<div class="mhead"><div class="ring" style="--c:${CAP[MY.s]}">${I("check")}</div><span class="lab">Identified</span><h2>${E(SAMPLES[MY.s].n)}</h2><p class="muted">${SAMPLES[MY.s].ar} · ${KEY[MY.s]}</p></div>
- ${trailHTML(true)}<p class="cap2">ده طريقك: عدد الاحتمالات اللي فضلت بعد كل أداة</p>
+ setTimeout(()=>modal(`<div class="mhead"><div class="ring" style="--c:${CAP[MY.s]}">${I("check")}</div><span class="lab">${MY.ci===null?"Identified":"Case "+(MY.ci+1)+" of 13 · identified"}</span><h2>${E(SAMPLES[MY.s].n)}</h2><p class="muted">${SAMPLES[MY.s].ar} · ${KEY[MY.s]}</p></div>
+ ${trailHTML(true)}<p class="cap2">عدد الاحتمالات اللي فضلت بعد كل تجربة</p>
  <div class="score"><div><b>${n}</b>تجربة عملتها</div><div><b>${par}</b>أقل عدد ممكن</div><div><b>${MY.wrong}</b>تخمين غلط</div></div>
- <p class="muted">لسه الخطوة الأخيرة: <b>تكتب الريبورت</b> صح، زي الامتحان بالظبط.</p>
- <div class="row"><button class="btn pri" onclick="startReport()">${I("pen")} اكتب الريبورت</button><button class="btn ghost" onclick="closeModal()">ارجع للوحة</button></div>`),650)}
+ <p class="muted" style="text-align:center">فاضل خطوة صغيرة: <b>اكتب السطور اللي اشتغلت عليها</b> في الريبورت.</p>
+ <div class="row" style="justify-content:center"><button class="btn pri" onclick="startReport()">${I("pen")} اكتب الريبورت (${Math.min(6,MY.done.length)} سطور)</button></div>`),650)}
 /* ================= REPORT ROUND ================= */
 const RP={};
 const LINES=[["look","1–2 · Condition & Colour"],["smell","3 · Odor"],["water","4a · H₂O"],["litmus","Litmus paper"],["cuso4","Anhydrous CuSO₄"],["alk","4b–d · NaOH / Na₂CO₃ / Dil. HCl"],["sodaC","II-1 · Sodalime on cold"],["sodaH","Sodalime on hot"],["naco3","II-2 · Action of Na₂CO₃"],["fecl3","II-3 · Action of FeCl₃"],["elem","II-4 · Element test"]];
 function lineOptions(s,t){const right=R[s][t];const others=[...new Set(ORDER.map(x=>R[x][t]))].filter(k=>k!==right&&OUT[k].w!==OUT[right].w);return shuffle([right,...shuffle(others).slice(0,2)]).map(k=>({k,ok:k===right}))}
-function startReport(){closeModal();RP.s=MY.s;RP.i=0;RP.ok=0;RP.miss=[];RP.lines=LINES.map(([t,l])=>({t,l,opts:lineOptions(RP.s,t)}));go("report");drawReport()}
+function startReport(){closeModal();RP.s=MY.s;RP.i=0;RP.ok=0;RP.miss=[];let ls=LINES.filter(([t])=>MY.done.includes(t));if(ls.length>6)ls=ls.slice(-6);if(!ls.length)ls=LINES.slice(0,3);RP.lines=ls.map(([t,l])=>({t,l,opts:lineOptions(RP.s,t)}));go("report");drawReport()}
 function drawReport(){const L=RP.lines[RP.i];if(!L)return finishReport();
  $("#rBody").innerHTML=`<div class="qhead"><div><span class="lab">Report sheet</span><h2>${E(SAMPLES[RP.s].n)}</h2></div><span class="pill">سطر ${RP.i+1} من ${RP.lines.length}</span></div><div class="bar"><i style="width:${RP.i/RP.lines.length*100}%"></i></div>
  <div class="rq"><div class="rl">${L.l}</div><div class="rh">اختار الجملة اللي هتكتبها في السطر ده. ولو السطر بيتساب فاضي في الريبورت، اختار ده.</div>${L.opts.map((o,j)=>`<button class="opt ${OUT[o.k].w.startsWith("(")?"ar":""}" data-j="${j}">${OUT[o.k].w}</button>`).join("")}</div><div id="rFb"></div>`;
@@ -112,12 +125,22 @@ function drawReport(){const L=RP.lines[RP.i];if(!L)return finishReport();
   $("#rFb").innerHTML=`<div class="why fb ${o.ok?"g":"r"}">${I(o.ok?"check":"x")}<span>${OUT[R[RP.s][L.t]].why}</span></div><button class="btn pri" id="rNext">${RP.i+1<RP.lines.length?"السطر اللي بعده":"خلّص الريبورت"} ${I("arrow")}</button>`;$("#rNext").onclick=()=>{RP.i++;drawReport()}})}
 function finishReport(){const pct=Math.round(RP.ok/RP.lines.length*100),s=RP.s,n=MY.score?MY.score.n:0,par=MY.score?MY.score.par:0;
  const stars=(pct>=50?1:0)+(pct>=80?1:0)+((pct>=50&&MY.score&&n<=par+1&&MY.wrong===0)?1:0);
- if(pct>=80&&MY.score&&n<=par+2)STORE.d.mastered[s]=1;STORE.d.solved++;STORE.d.best[s]=Math.min(STORE.d.best[s]||99,n||99);STORE.save();SND.win();
+ if(pct>=80)STORE.d.mastered[s]=1;STORE.d.solved++;STORE.d.best[s]=Math.min(STORE.d.best[s]||99,n||99);
+ let nextLbl="سامبل مجهول جديد",fin=false;
+ if(MY.ci!==null){const C=camp();C.res[MY.ci]={s,n,par,pct,stars,wrong:MY.wrong};C.i=MY.ci+1;fin=C.i>=13;nextLbl=fin?"شوف نتيجة الرحلة":`المجهول التالي: حالة ${C.i+1} من 13`}
+ STORE.save();SND.win();
  $("#rBody").innerHTML=`<div class="mhead"><div class="stars">${[0,1,2].map(i=>`<span class="${i<stars?"on":""}">★</span>`).join("")}</div><span class="lab">Report ${pct}%</span><h2>${E(SAMPLES[s].n)}</h2>
- <p class="muted">${STORE.d.mastered[s]?"السامبل ده اتسجّل إنك أتقنته، والأنبوبة بتاعته نوّرت في الرئيسية.":"عشان تتقنه: ريبورت 80% أو أكتر، وتعرفه في عدد تجارب قريب من أقل عدد."}</p></div>
- ${RP.miss.length?`<div class="keyl"><b>راجع السطور دي:</b> ${RP.miss.map(t=>T(t).en).join(" · ")}</div>`:""}
- <h3 style="margin:22px 0 4px;font-size:18px">الريبورت الصح كامل</h3>${sheetHTML(s)}
- <div class="row"><button class="btn pri" onclick="startMystery()">${I("target")} سامبل مجهول جديد</button><button class="btn" onclick="go('home')">${I("home")} الرئيسية</button></div>`}
+ <p class="muted">${pct>=80?"ممتاز. السامبل ده اتسجّل إنك أتقنته.":"راجع السطور اللي تحت، وهتقابله تاني."}</p></div>
+ ${MY.ci!==null?campStrip():""}
+ <div class="row" style="justify-content:center"><button class="btn pri big" id="goNext">${nextLbl} ${I("arrow")}</button></div>
+ ${RP.miss.length?`<div class="keyl" style="margin-top:16px"><b>راجع السطور دي:</b> ${RP.miss.map(t=>T(t).en).join(" · ")}</div>`:""}
+ <details class="full"><summary>الريبورت الكامل للسامبل ده</summary>${sheetHTML(s)}</details>`;
+ $("#goNext").onclick=()=>fin?campDone():startMystery()}
+function campDone(){const C=camp();go("report");const tot=C.res.reduce((x,r)=>x+(r?r.stars:0),0),avg=Math.round(C.res.reduce((x,r)=>x+(r?r.pct:0),0)/13);SND.win();
+ $("#rBody").innerHTML=`<div class="mhead"><div class="ring" style="--c:#f2c94c">${I("target")}</div><span class="lab">Journey complete</span><h2>خلّصت الـ 13 مجهول</h2><p class="muted">متوسط الريبورت <b>${avg}%</b> · مجموع النجوم <b>${tot}</b> من 39</p></div>
+ <div class="jt">${C.res.map((r,i)=>r?`<div class="jr"><span class="dot" style="--c:${CAP[r.s]}"></span><span class="en">${SAMPLES[r.s].n}</span><span class="dim">${r.n} تجربة · أقل ${r.par}</span><span class="st">${"★".repeat(r.stars)}<i>${"★".repeat(3-r.stars)}</i></span></div>`:"").join("")}</div>
+ <div class="row" style="justify-content:center"><button class="btn pri" onclick="cert()">شهادة جاهز للامتحان</button><button class="btn" id="again">ابدأ رحلة جديدة</button></div>`;
+ $("#again").onclick=()=>{STORE.d.camp=null;STORE.save();startMystery()}}
 /* ================= REPORT SHEET ================= */
 function sheetHTML(s){const g=t=>OUT[R[s][t]];const v=t=>{const o=g(t);return o.w.startsWith("(")?"":o.w};
  const row=(l,val,cm)=>`<div class="fr"><span class="fl">${l}</span><span class="fv">${val||'<span class="bl">……………………</span>'}</span>${cm?`<span class="cm">Comment: ${cm}</span>`:""}</div>`;

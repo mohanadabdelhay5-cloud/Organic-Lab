@@ -13,18 +13,18 @@
   <span class="lab">Organic chemistry, level 1 · identification scheme</span>
   <h1>اكتشف أي سامبل<br><em>بالدليل، مش بالتخمين.</em></h1>
   <p>الـ 13 سامبل وكل تجارب الاسكيما على بنش واحد. كل نتيجة بتشيل الاحتمالات الغلط قدامك، لحد ما يفضل السامبل الصح، وبعدها تكتب الريبورت.</p>
-  <div class="row"><button class="btn pri" onclick="startMystery()" data-ic="target">ابدأ بسامبل مجهول</button><button class="btn" onclick="openFree()" data-ic="flask">المعمل الحر</button></div>
+  <div class="row"><button class="btn pri" id="startBtn" onclick="startMystery()" data-ic="target"> ابدأ الرحلة: 13 مجهول</button><button class="btn" onclick="openFree()" data-ic="flask">المعمل الحر</button></div>
   <div class="rackline" id="rack"></div><div class="rk-txt" id="progTxt"></div><button class="btn soft" id="certBtn" hidden onclick="cert()" style="margin-top:12px">شهادة جاهز للامتحان</button></div>
   <div class="heroScene" id="heroScene"></div></div>
  <section class="how"><div class="howh"><h2>إزاي بتلعب؟</h2><span class="lab">Four steps, two minutes</span><button class="btn ghost" onclick="tour(0)">شوف الجولة</button></div>
  <div class="steps">
-  <div class="stp"><b>1</b><h3>سامبل مجهول</h3><p>بتاخد أنبوبة فيها سامبل من الـ 13، زي الامتحان.</p></div>
+  <div class="stp"><b>1</b><h3>13 مجهول ورا بعض</h3><p>كل حالة أنبوبة فيها سامبل، وكل ما تكمّل المستوى بيعلى لحد ما يبقى زي الامتحان.</p></div>
   <div class="stp"><b>2</b><h3>اختار تجربة</h3><p>اللعبة بتديك 2 أو 3 اختيارات ذكية في كل خطوة، وكل اختيار مكتوب جنبه ليه.</p></div>
   <div class="stp"><b>3</b><h3>شوف واكتب</h3><p>النتيجة على البنش، والجملة اللي هتكتبها في الورقة، وسببها.</p></div>
   <div class="stp"><b>4</b><h3>اللوحة بتشطب</h3><p>لما يفضل سامبل واحد، أكّده، واكتب الريبورت سطر سطر.</p></div>
  </div></section>
  <div class="modes">
-  <button class="mode feat" data-b="fecl3" onclick="startMystery()"><b>سامبل مجهول</b><span class="lab">Evidence wall</span><span class="md">زي الامتحان بالظبط. كل أداة بتستخدمها بتشيل السامبلات اللي متنفعش، والهدف تعرفه في أقل عدد تجارب.</span></button>
+  <button class="mode feat" data-b="fecl3" onclick="startMystery()"><b>رحلة الـ 13 مجهول</b><span class="lab">Three levels</span><span class="md">13 حالة ورا بعض، وكل مستوى أصعب من اللي قبله: تدريب، وبعدين متوسط، وبعدين زي الامتحان. تخلّص حالة، تكتب سطورها، وتدخل على اللي بعدها.</span></button>
   <button class="mode" data-b="water" onclick="openFree()"><b>المعمل الحر</b><span class="lab">Free bench</span><span class="md">اختار أي سامبل وجرّب عليه أي أداة. تشوف النتيجة، وبتكتب إيه، وليه.</span></button>
   <button class="mode" data-b="litmus" onclick="startQuick()"><b>جولة سريعة</b><span class="lab">Ten questions</span><span class="md">تشوف نتيجة، وتقول السامبل أو تكتب إيه. دقيقتين قبل ما تدخل.</span></button>
   <button class="mode" data-b="cuso4" onclick="openRef()"><b>أرشيف الريبورتات</b><span class="lab">Thirteen report sheets</span><span class="md">الـ General Scheme كامل لكل سامبل، زي الاسكيما بالحرف.</span></button>
@@ -32,13 +32,13 @@
  <div class="note"><b>دقة المعلومات:</b> كل نتيجة في اللعبة من الاسكيما بتاعتك. السطر اللي الاسكيما سايباه فاضي، اللعبة بتقول إنه مش بيتعمل ومش بتخترع له نتيجة. والرسم بيقرّب شكل الملاحظة، أما المرجع فهو الجمل المكتوبة.</div>
 </section>
 <section class="scr" id="mystery">
- <div class="hud"><div class="hud-c" id="mCount"></div><div class="meter"><i id="mMeter"></i></div><span class="pill" id="mSteps"></span></div>
+ <div class="hud"><div class="hud-c" id="mCount"></div><div class="meter"><i id="mMeter"></i></div><span class="pill" id="mSteps"></span></div><div class="casebar"><div class="caseinfo" id="mCase"></div><div id="mStrip"></div></div>
  <div class="bench">
   <div class="col">
    <div class="panel"><div id="mStage"></div><div class="live" id="mLive"></div><div class="howto" id="mHow"></div></div>
    <div class="panel nextP"><div class="ph"><span class="stepno" id="mStepNo">1</span><h3>الخطوة الجاية</h3><span class="lab">Smart choices</span></div><div class="next" id="mNext"></div></div>
    <details class="panel shelfWrap" id="mShelfD"><summary class="ph"><h3>كل الأدوات</h3><span class="lab">Full reagent shelf</span><span class="sp"></span><span class="dim small">لو عايز تختار بنفسك</span><span class="chev">⌄</span></summary><div class="shelf" id="mShelf"></div><div class="plank"></div>
-   <div class="actions"><button class="btn ghost" onclick="startMystery()" data-ic="redo">سامبل تاني</button></div></details>
+   <div class="actions"><button class="btn ghost" onclick="startMystery()" data-ic="redo">ابدأ الحالة من الأول</button></div></details>
   </div>
   <div class="col"><div class="panel notebook"><div class="ph"><h3>ورقتك</h3><span class="lab">Your report, live</span></div><div id="mNote"></div></div><div class="panel" id="mBoardWrap"><div class="ph"><h3>لوحة الأدلة</h3><span class="lab">Evidence wall</span><span class="sp"></span><button class="btn ghost sm" id="mOutT" onclick="MY.showOut=!MY.showOut;this.textContent=MY.showOut?'اخفي المشطوبين':'اعرض المشطوبين';document.querySelector('#mBoardWrap').classList.toggle('showOut',MY.showOut)">اعرض المشطوبين</button></div><div class="one" id="mOne">فاضل احتمال واحد. دوس على الكارت بتاعه عشان تأكّد.</div><div class="board" id="mBoard"></div></div></div>
  </div>
