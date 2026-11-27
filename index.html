@@ -377,7 +377,7 @@ const TESTS=[
 {id:"sodaC",t:"Sodalime · بارد",en:"Sodalime on cold",how:"أنبوبة ناشفة: سامبل + sodalime، اخلطهم وشمّ من غير تسخين.",line:"II-1"},
 {id:"sodaH",t:"Sodalime · سخن",en:"Sodalime on hot",how:"نفس الخليط: سخّنه على اللهب وشمّ.",line:"II-1"},
 {id:"naco3",t:"Na₂CO₃ (فوران؟)",en:"Action of Na₂CO₃",how:"أنبوبة جديدة: السايل على Na₂CO₃ صلب، والصلب في محلول Na₂CO₃. ماترجّش، بص بس.",line:"II-2"},
-{id:"fecl3",t:"FeCl₃",en:"Action of FeCl₃",how:"أنبوبة جديدة: سامبل + مية + نقطتين FeCl₃. زي الاسكيما: الصلب الحمضي اللي بيدوب (Citric و Aniline) بيتسخن في water bath، والـ Acetic والـ Phthalic بيتعادلوا الأول، والباقي بارد.",line:"II-3"},
+{id:"fecl3",t:"FeCl₃",en:"Action of FeCl₃",how:"أنبوبة جديدة: سامبل + مية + نقطتين FeCl₃. زي الاسكيما: الصلب الحمضي اللي بيدوب (Citric و Aniline) بيتسخن في water bath، والـ Acetic والـ Phthalic بيتعادلوا الأول (اسأل المعيد بتعادل بإيه، الاسكيما مش قايلة)، والباقي بارد.",line:"II-3"},
 {id:"elem",t:"Element test",en:"Element test (N, S, X)",how:"النتيجة بتتكتب زي ما الاسكيما بتقولها.",line:"II-4"}];
 
 /* OUTCOME LIBRARY: k = grouping key used for elimination; see = what appears (Arabic); w = what to write; why = chemistry reason; v = visual */
@@ -594,7 +594,7 @@ function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Ma
 function go(id){$("#toast").classList.remove("on");$$(".scr").forEach(s=>s.classList.toggle("on",s.id===id));$$(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="home")renderHome()}
 function modal(h){$("#mbody").innerHTML=h;$("#ov").classList.add("on")}function closeModal(){$("#ov").classList.remove("on")}
 /* ================= BENCH PIECES ================= */
-function resultHTML(s,tid,anim=true){const o=Engine.out(s,tid),tt=T(tid);
+function resultHTML(s,tid,anim=true){const o0=Engine.out(s,tid),tt=T(tid);const o=tid==="look"?Object.assign({},o0,{w:`Condition: ${SAMPLES[s].form} · Colour: ${SAMPLES[s].col}`}):o0;
  return `<div class="stage"><div class="sceneBox ${anim?"cam":""}">${VIS.render(o.v,{pour:anim&&!!DROPC[tid],drop:DROPC[tid]})}</div><div class="obs">
  <span class="lab">${tt.en}</span><div class="see">${o.see}</div>
  <div class="write"><div class="wl">${I("pen")} تكتب في الورقة</div><div class="wt">${o.w}</div></div>
@@ -615,7 +615,7 @@ function renderHome(){if(!renderHome.t){demo();renderHome.t=setInterval(demo,320
  const n=Object.keys(m).length;$("#prog").innerHTML=`<b>${n}</b> / 13 أتقنتهم`;$("#certBtn").hidden=n<13&&!(STORE.d.camp&&STORE.d.camp.i>=13);$("#progTxt").textContent=n?`أتقنت ${n} سامبل من 13`:"لسه مبدأتش: أول سامبل تتقنه هينوّر هنا";}
 /* ================= LIVE REPORT (writes itself as you test) ================= */
 const NB=[["look","Condition / Colour"],["smell","Odor"],["water","H₂O"],["litmus","Litmus paper"],["cuso4","Anhydrous CuSO₄"],["alk","NaOH / Na₂CO₃ / HCl"],["sodaC","Sodalime, cold"],["sodaH","Sodalime, hot"],["naco3","Action of Na₂CO₃"],["fecl3","Action of FeCl₃"],["elem","Element test"]];
-function notebookHTML(s,done,fresh){const rows=NB.filter(([t])=>done.includes(t)).map(([t,l])=>{const o=OUT[R[s][t]];let w=o.w.startsWith("(")?"— leave blank —":o.w.replace(/(^|· )[^·:]+?:\s*/g,"$1");return `<div class="nr ${t===fresh?"new":""}"><span class="nl">${l}</span><span class="nv">${w}</span></div>`}).join("");
+function notebookHTML(s,done,fresh){const rows=NB.filter(([t])=>done.includes(t)).map(([t,l])=>{const o=t==="look"?{w:`x: ${SAMPLES[s].form} · x: ${SAMPLES[s].col}`}:OUT[R[s][t]];let w=o.w.startsWith("(")?"— leave blank —":o.w.replace(/(^|· )[^·:]+?:\s*/g,"$1");return `<div class="nr ${t===fresh?"new":""}"><span class="nl">${l}</span><span class="nv">${w}</span></div>`}).join("");
  return `<div class="paper"><div class="ph2">General Scheme for Organic Compound<span>( ${MY.solved?SAMPLES[s].n:"?"} )</span></div>${rows||'<div class="nr empty">الريبورت بتاعك هيتكتب هنا سطر سطر مع كل تجربة.</div>'}</div>`}
 /* ================= SMART NEXT STEP ================= */
 const WHYNOW={look:"أسهل ملاحظة: صلب ولا سايل؟ ولونه إيه؟",smell:"الريحة بتكشف السوايل على طول: تفاح، خل، نفّاذة.",water:"أهم سؤال في الأول: بيدوب في المية ولا لأ؟ ده بيحدد مجموعته.",litmus:"حمضي ولا متعادل؟ في نفس أنبوبة الذوبان.",cuso4:"السايل فيه مية ولا لأ؟",alk:"للي مدابش: بيدوب في القلوي يبقى حمض.",sodaC:"ريحة على البارد بتكشف أملاح الأمونيوم والأنيلين.",sodaH:"ريحة بعد التسخين: سكر محروق، أو فينول، أو بنزين.",naco3:"فيه فوران؟ يبقى فيه حمض قوي (COOH).",fecl3:"اللون مع FeCl₃ بيحدد السامبل في أغلب الحالات.",elem:"N و S بيكشفوا الأنيلين والأمونيوم."};
@@ -676,7 +676,7 @@ function pickHTML(){const lv=MY.lv.n,ch=choices(MY.cands,MY.done);
   <div class="opts3">${opts.map(t=>`<button class="pk" data-run="${t}">${BOT(t)}<span>${T(t).t}</span></button>`).join("")}</div></div>`}
  return `<div class="ask"><span class="lab">زي الامتحان</span><h2>اختار التجربة من الرف</h2><p class="lead">مفيش اختيارات جاهزة. اختار انت التجربة اللي هتفرّق بين الـ ${MY.cands.length} احتمالات.</p><div class="shelf full">${shelfHTML(MY.done,MY.hint)}</div>
   <button class="linkb" onclick="hintMystery()">${I("hint")} محتاج مساعدة؟</button></div>`}
-function resultBody(){const o=OUT[R[MY.s][MY.last]],t=T(MY.last),gone=MY.fresh||[];
+function resultBody(){const o0=OUT[R[MY.s][MY.last]],t=T(MY.last),gone=MY.fresh||[];const o=MY.last==="look"?Object.assign({},o0,{w:`Condition: ${SAMPLES[MY.s].form} · Colour: ${SAMPLES[MY.s].col}`}):o0;
  return `<div class="res"><span class="lab">${t.en}</span><h2 class="see2">${o.see}</h2>
  <div class="write"><div class="wl">${I("pen")} تكتب في الورقة</div><div class="wt">${o.w}</div></div>
  <details class="whyd"><summary>${I("brain")} ليه حصل كده؟</summary><p>${o.why}</p></details>
@@ -703,17 +703,22 @@ function win(){MY.solved=true;SND.win();drawMystery();const par=Engine.par(MY.s)
  ${trailHTML(true)}<p class="cap2">عدد الاحتمالات اللي فضلت بعد كل تجربة</p>
  <div class="score"><div><b>${n}</b>تجربة عملتها</div><div><b>${par}</b>أقل عدد ممكن</div><div><b>${MY.wrong}</b>تخمين غلط</div></div>
  <p class="muted" style="text-align:center">فاضل خطوة صغيرة: <b>اكتب السطور اللي اشتغلت عليها</b> في الريبورت.</p>
- <div class="row" style="justify-content:center"><button class="btn pri" onclick="startReport()">${I("pen")} اكتب الريبورت (${Math.min(6,MY.done.length)} سطور)</button></div>`),650)}
+ <div class="row" style="justify-content:center"><button class="btn pri" onclick="startReport()">${I("pen")} ${MY.lv&&MY.lv.n===3?"اكتب الورقة كاملة (12 سطر)":"اكتب الريبورت"}</button></div>`),650)}
 /* ================= REPORT ROUND ================= */
 const RP={};
 const LINES=[["look","1–2 · Condition & Colour"],["smell","3 · Odor"],["water","4a · H₂O"],["litmus","Litmus paper"],["cuso4","Anhydrous CuSO₄"],["alk","4b–d · NaOH / Na₂CO₃ / Dil. HCl"],["sodaC","II-1 · Sodalime on cold"],["sodaH","Sodalime on hot"],["naco3","II-2 · Action of Na₂CO₃"],["fecl3","II-3 · Action of FeCl₃"],["elem","II-4 · Element test"]];
-function lineOptions(s,t){const right=R[s][t];const others=[...new Set(ORDER.map(x=>R[x][t]))].filter(k=>k!==right&&OUT[k].w!==OUT[right].w);return shuffle([right,...shuffle(others).slice(0,2)]).map(k=>({k,ok:k===right}))}
-function startReport(){closeModal();RP.s=MY.s;RP.i=0;RP.ok=0;RP.miss=[];let ls=LINES.filter(([t])=>MY.done.includes(t));if(ls.length>6)ls=ls.slice(-6);if(!ls.length)ls=LINES.slice(0,3);RP.lines=ls.map(([t,l])=>({t,l,opts:lineOptions(RP.s,t)}));go("report");drawReport()}
+const FORMWHY={gly:"الجلسرين سايل تقيل (viscous).",eta:"سايل خفيف (mobile).",ace:"سايل خفيف (mobile).",frm:"سايل خفيف (mobile).",cit:"بلورات على شكل منشور (prisms).",ani:"بودرة خشنة أو بلورات صغيرة، ولونه مخضر.",sal:"بلورات على شكل رقايق (plates).",ben:"بودرة خشنة (coarse).",oxa:"بلورات على شكل إبر (needles).",glu:"بودرة خشنة (coarse).",sta:"بودرة ناعمة جدًا (fine).",sac:"بودرة ناعمة (fine).",pht:"بلورات صغيرة جدًا (microcrystalline)."};
+function lineOptions(s,t){
+ if(t==="form"){const right=SAMPLES[s].form,others=[...new Set(ORDER.map(x=>SAMPLES[x].form))].filter(f=>f!==right&&(SAMPLES[s].grp==="L")===(f.startsWith("Liquid")));return shuffle([right,...shuffle(others).slice(0,2)]).map(w=>({w:"Condition: "+w,ok:w===right,why:FORMWHY[s],ar:false}))}
+ if(t==="col"){const right=SAMPLES[s].col,pool=["White","Colorless","Pale green (white-green)"].filter(c=>c!==right);return shuffle([right,...pool]).map(w=>({w:"Colour: "+w,ok:w===right,why:s==="ani"?"الأنيلين سلفات هو الوحيد اللي لونه مخضر.":SAMPLES[s].grp==="L"?"كل السوايل شفافة (Colorless).":"كل الصلب أبيض، ما عدا الأنيلين سلفات.",ar:false}))}
+ const right=R[s][t];const others=[...new Set(ORDER.map(x=>R[x][t]))].filter(k=>k!==right&&OUT[k].w!==OUT[right].w);
+ return shuffle([right,...shuffle(others).slice(0,2)]).map(k=>({w:OUT[k].w,ok:k===right,why:OUT[right].why,ar:OUT[k].w.startsWith("(")}))}
+function startReport(){closeModal();RP.s=MY.s;RP.i=0;RP.ok=0;RP.miss=[];const FULL=[["form","1 · Condition"],["col","2 · Colour"],...LINES.slice(1)];let ls;if(MY.lv&&MY.lv.n===3)ls=FULL;else{ls=LINES.filter(([t])=>MY.done.includes(t)&&t!=="look");if(ls.length>5)ls=ls.slice(-5);ls=[["form","1 · Condition"],...ls]}RP.full=ls.length===FULL.length;RP.lines=ls.map(([t,l])=>({t,l,opts:lineOptions(RP.s,t)}));go("report");drawReport()}
 function drawReport(){const L=RP.lines[RP.i];if(!L)return finishReport();
  $("#rBody").innerHTML=`<div class="qhead"><div><span class="lab">Report sheet</span><h2>${E(SAMPLES[RP.s].n)}</h2></div><span class="pill">سطر ${RP.i+1} من ${RP.lines.length}</span></div><div class="bar"><i style="width:${RP.i/RP.lines.length*100}%"></i></div>
- <div class="rq"><div class="rl">${L.l}</div><div class="rh">اختار الجملة اللي هتكتبها في السطر ده. ولو السطر بيتساب فاضي في الريبورت، اختار ده.</div>${L.opts.map((o,j)=>`<button class="opt ${OUT[o.k].w.startsWith("(")?"ar":""}" data-j="${j}">${OUT[o.k].w}</button>`).join("")}</div><div id="rFb"></div>`;
+ <div class="rq"><div class="rl">${L.l}</div><div class="rh">${RP.full&&RP.i===0?"مستوى الامتحان: هتكتب الورقة كاملة، كل السطور، زي المعمل بالظبط. ":""}اختار الجملة اللي هتكتبها في السطر ده. ولو السطر بيتساب فاضي، اختار ده.</div>${L.opts.map((o,j)=>`<button class="opt ${o.ar?"ar":""}" data-j="${j}">${o.w}</button>`).join("")}</div><div id="rFb"></div>`;
  $$("#rBody .opt").forEach(b=>b.onclick=()=>{if($("#rBody .opt.ok"))return;const o=L.opts[+b.dataset.j];$$("#rBody .opt").forEach((x,j)=>{if(L.opts[j].ok)x.classList.add("ok")});if(!o.ok){b.classList.add("no");SND.bad();RP.miss.push(L.t)}else{RP.ok++;SND.click()}
-  $("#rFb").innerHTML=`<div class="why fb ${o.ok?"g":"r"}">${I(o.ok?"check":"x")}<span>${OUT[R[RP.s][L.t]].why}</span></div><button class="btn pri" id="rNext">${RP.i+1<RP.lines.length?"السطر اللي بعده":"خلّص الريبورت"} ${I("arrow")}</button>`;$("#rNext").onclick=()=>{RP.i++;drawReport()}})}
+  $("#rFb").innerHTML=`<div class="why fb ${o.ok?"g":"r"}">${I(o.ok?"check":"x")}<span>${L.opts.find(x=>x.ok).why}</span></div><button class="btn pri" id="rNext">${RP.i+1<RP.lines.length?"السطر اللي بعده":"خلّص الريبورت"} ${I("arrow")}</button>`;$("#rNext").onclick=()=>{RP.i++;drawReport()}})}
 function finishReport(){const pct=Math.round(RP.ok/RP.lines.length*100),s=RP.s,n=MY.score?MY.score.n:0,par=MY.score?MY.score.par:0;
  const stars=(pct>=50?1:0)+(pct>=80?1:0)+((pct>=50&&MY.score&&n<=par+1&&MY.wrong===0)?1:0);
  if(pct>=80)STORE.d.mastered[s]=1;STORE.d.solved++;STORE.d.best[s]=Math.min(STORE.d.best[s]||99,n||99);
@@ -724,7 +729,7 @@ function finishReport(){const pct=Math.round(RP.ok/RP.lines.length*100),s=RP.s,n
  <p class="muted">${pct>=80?"ممتاز. السامبل ده اتسجّل إنك أتقنته.":"راجع السطور اللي تحت، وهتقابله تاني."}</p></div>
  ${MY.ci!==null?campStrip():""}
  <div class="row" style="justify-content:center"><button class="btn pri big" id="goNext">${nextLbl} ${I("arrow")}</button></div>
- ${RP.miss.length?`<div class="keyl" style="margin-top:16px"><b>راجع السطور دي:</b> ${RP.miss.map(t=>T(t).en).join(" · ")}</div>`:""}
+ ${RP.miss.length?`<div class="keyl" style="margin-top:16px"><b>راجع السطور دي:</b> ${RP.miss.map(t=>t==="form"?"Condition":t==="col"?"Colour":T(t).en).join(" · ")}</div>`:""}
  <details class="full"><summary>الريبورت الكامل للسامبل ده</summary>${sheetHTML(s)}</details>`;
  $("#goNext").onclick=()=>fin?campDone():startMystery()}
 function campDone(){const C=camp();go("report");const tot=C.res.reduce((x,r)=>x+(r?r.stars:0),0),avg=Math.round(C.res.reduce((x,r)=>x+(r?r.pct:0),0)/13);SND.win();
@@ -756,7 +761,8 @@ function drawFree(){const s=FB.s;$("#fTitle").innerHTML=`<span class="dot" style
  $("#fKey").innerHTML=`<b>تعرفه من:</b> ${KEY[s]}`;$("#fSheet").innerHTML=sheetHTML(s);}
 /* ================= MODE 3: QUICK ================= */
 const QK={};
-function makeQ(){const ty=["which","write","result"][Math.floor(Math.random()*3)];const valid=[];
+function makeQ(){const ty=["which","write","result","form"][Math.floor(Math.random()*4)];
+ if(ty==="form"){const s=ORDER.filter(x=>SAMPLES[x].grp!=="L")[Math.floor(Math.random()*9)];const opts=lineOptions(s,"form");return {vis:OUT[R[s].look].v,q:`السامبل ${E(SAMPLES[s].n)}: هتكتب إيه في سطر <b>Condition</b>؟`,opts:opts.map(o=>({h:o.w,ok:o.ok,en:1})),why:FORMWHY[s]}}const valid=[];
  ORDER.forEach(s=>TESTS.forEach(t=>{const k=R[s][t.id];if(!OUT[k].na&&!(t.id==="smell"&&k==="odorless"))valid.push([s,t.id])}));
  for(let tries=0;tries<80;tries++){const [s,t]=valid[Math.floor(Math.random()*valid.length)];const k=R[s][t];
   if(ty==="which"){const same=ORDER.filter(x=>R[x][t]===k),diff=ORDER.filter(x=>R[x][t]!==k);if(same.length>2||diff.length<3)continue;const right=same[Math.floor(Math.random()*same.length)];const opts=shuffle([right,...shuffle(diff).slice(0,3)]);

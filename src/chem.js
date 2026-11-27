@@ -29,7 +29,7 @@ const TESTS=[
 {id:"sodaC",t:"Sodalime · بارد",en:"Sodalime on cold",how:"أنبوبة ناشفة: سامبل + sodalime، اخلطهم وشمّ من غير تسخين.",line:"II-1"},
 {id:"sodaH",t:"Sodalime · سخن",en:"Sodalime on hot",how:"نفس الخليط: سخّنه على اللهب وشمّ.",line:"II-1"},
 {id:"naco3",t:"Na₂CO₃ (فوران؟)",en:"Action of Na₂CO₃",how:"أنبوبة جديدة: السايل على Na₂CO₃ صلب، والصلب في محلول Na₂CO₃. ماترجّش، بص بس.",line:"II-2"},
-{id:"fecl3",t:"FeCl₃",en:"Action of FeCl₃",how:"أنبوبة جديدة: سامبل + مية + نقطتين FeCl₃. زي الاسكيما: الصلب الحمضي اللي بيدوب (Citric و Aniline) بيتسخن في water bath، والـ Acetic والـ Phthalic بيتعادلوا الأول، والباقي بارد.",line:"II-3"},
+{id:"fecl3",t:"FeCl₃",en:"Action of FeCl₃",how:"أنبوبة جديدة: سامبل + مية + نقطتين FeCl₃. زي الاسكيما: الصلب الحمضي اللي بيدوب (Citric و Aniline) بيتسخن في water bath، والـ Acetic والـ Phthalic بيتعادلوا الأول (اسأل المعيد بتعادل بإيه، الاسكيما مش قايلة)، والباقي بارد.",line:"II-3"},
 {id:"elem",t:"Element test",en:"Element test (N, S, X)",how:"النتيجة بتتكتب زي ما الاسكيما بتقولها.",line:"II-4"}];
 
 /* OUTCOME LIBRARY: k = grouping key used for elimination; see = what appears (Arabic); w = what to write; why = chemistry reason; v = visual */
