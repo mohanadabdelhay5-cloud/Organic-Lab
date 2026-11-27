@@ -19,9 +19,9 @@
  <section class="how"><div class="howh"><h2>إزاي بتلعب؟</h2><span class="lab">Four steps, two minutes</span><button class="btn ghost" onclick="tour(0)">شوف الجولة</button></div>
  <div class="steps">
   <div class="stp"><b>1</b><h3>13 مجهول ورا بعض</h3><p>كل حالة أنبوبة فيها سامبل، وكل ما تكمّل المستوى بيعلى لحد ما يبقى زي الامتحان.</p></div>
-  <div class="stp"><b>2</b><h3>اختار تجربة</h3><p>اللعبة بتديك 2 أو 3 اختيارات ذكية في كل خطوة، وكل اختيار مكتوب جنبه ليه.</p></div>
+  <div class="stp"><b>2</b><h3>اعمل التجربة</h3><p>اللعبة بتقولك التجربة الجاية وبتتعمل إزاي، وانت تدوس «اعمل التجربة». وفي المستويات الأعلى انت اللي بتختار.</p></div>
   <div class="stp"><b>3</b><h3>شوف واكتب</h3><p>النتيجة على البنش، والجملة اللي هتكتبها في الورقة، وسببها.</p></div>
-  <div class="stp"><b>4</b><h3>اللوحة بتشطب</h3><p>لما يفضل سامبل واحد، أكّده، واكتب الريبورت سطر سطر.</p></div>
+  <div class="stp"><b>4</b><h3>مين السامبل؟</h3><p>الاحتمالات بتتشطب لوحدها. لما يفضل واحد، تقول اسمه، وتكتب سطور الريبورت.</p></div>
  </div></section>
  <div class="modes">
   <button class="mode feat" data-b="fecl3" onclick="startMystery()"><b>رحلة الـ 13 مجهول</b><span class="lab">Three levels</span><span class="md">13 حالة ورا بعض، وكل مستوى أصعب من اللي قبله: تدريب، وبعدين متوسط، وبعدين زي الامتحان. تخلّص حالة، تكتب سطورها، وتدخل على اللي بعدها.</span></button>
@@ -32,15 +32,16 @@
  <div class="note"><b>دقة المعلومات:</b> كل نتيجة في اللعبة من الاسكيما بتاعتك. السطر اللي الاسكيما سايباه فاضي، اللعبة بتقول إنه مش بيتعمل ومش بتخترع له نتيجة. والرسم بيقرّب شكل الملاحظة، أما المرجع فهو الجمل المكتوبة.</div>
 </section>
 <section class="scr" id="mystery">
- <div class="hud"><div class="hud-c" id="mCount"></div><div class="meter"><i id="mMeter"></i></div><span class="pill" id="mSteps"></span></div><div class="casebar"><div class="caseinfo" id="mCase"></div><div id="mStrip"></div></div>
- <div class="bench">
-  <div class="col">
-   <div class="panel"><div id="mStage"></div><div class="live" id="mLive"></div><div class="howto" id="mHow"></div></div>
-   <div class="panel nextP"><div class="ph"><span class="stepno" id="mStepNo">1</span><h3>الخطوة الجاية</h3><span class="lab">Smart choices</span></div><div class="next" id="mNext"></div></div>
-   <details class="panel shelfWrap" id="mShelfD"><summary class="ph"><h3>كل الأدوات</h3><span class="lab">Full reagent shelf</span><span class="sp"></span><span class="dim small">لو عايز تختار بنفسك</span><span class="chev">⌄</span></summary><div class="shelf" id="mShelf"></div><div class="plank"></div>
-   <div class="actions"><button class="btn ghost" onclick="startMystery()" data-ic="redo">ابدأ الحالة من الأول</button></div></details>
+ <div class="casebar"><div class="caseinfo" id="mCase"></div><div id="mStrip"></div></div>
+ <div class="mx">
+  <div class="mxCard" id="mCard">
+   <div class="mxHead"><span class="stepn" id="mStep">خطوة 1</span><span class="left" id="mLeft"></span><span class="dots" id="mDots"></span></div>
+   <div class="mxGrid"><div class="mxScene sceneBox" id="mScene"></div><div class="mxBody" id="mBody"></div></div>
   </div>
-  <div class="col"><div class="panel notebook"><div class="ph"><h3>ورقتك</h3><span class="lab">Your report, live</span></div><div id="mNote"></div></div><div class="panel" id="mBoardWrap"><div class="ph"><h3>لوحة الأدلة</h3><span class="lab">Evidence wall</span><span class="sp"></span><button class="btn ghost sm" id="mOutT" onclick="MY.showOut=!MY.showOut;this.textContent=MY.showOut?'اخفي المشطوبين':'اعرض المشطوبين';document.querySelector('#mBoardWrap').classList.toggle('showOut',MY.showOut)">اعرض المشطوبين</button></div><div class="one" id="mOne">فاضل احتمال واحد. دوس على الكارت بتاعه عشان تأكّد.</div><div class="board" id="mBoard"></div></div></div>
+  <div class="mxSide">
+   <details class="side" id="mNoteD" open><summary><h3>ورقتك</h3><span class="lab">Your report</span><span class="chev">⌄</span></summary><div id="mNote"></div></details>
+   <details class="side" id="mCandD" open><summary><h3>الاحتمالات <b id="mCandN">13</b></h3><span class="lab">Candidates</span><span class="chev">⌄</span></summary><div class="cands" id="mBoard"></div></details>
+  </div>
  </div>
 </section>
 <section class="scr" id="report"><div class="narrow" id="rBody"></div></section>

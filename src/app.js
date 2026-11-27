@@ -64,49 +64,60 @@ function startMystery(force){closeModal();let s=force,ci=null;
  if(!s){const C=camp();if(C.i>=13){campDone();return}s=C.order[C.i];ci=C.i}
  const lv=ci===null?LV[0]:level(ci);
  Object.assign(MY,{s,ci,lv,obs:[],done:[],cands:[...ORDER],hints:0,wrong:0,last:null,hint:null,solved:false,trail:[],score:null,showOut:false,code:ci===null?"#"+Math.floor(100+Math.random()*900):"#"+String(ci+1).padStart(2,"0")});
- go("mystery");$("#mShelfD").open=lv.n===3;drawMystery();
+ MY.phase="pick";MY.nameOpts=null;go("mystery");drawMystery();
  if(ci!==null&&LV.some(l=>l.from===ci)&&ci>0)setTimeout(()=>modal(`<div class="mhead"><div class="ring" style="--c:#6d97ff">${I("bolt")}</div><span class="lab">Level ${lv.n} · ${lv.en}</span><h2>مستوى جديد: ${lv.name}</h2><p class="muted" style="margin-top:8px">${lv.desc}</p></div><div class="row" style="justify-content:center"><button class="btn pri" onclick="closeModal()">يلا ${I("arrow")}</button></div>`),350)}
 function campStrip(){const C=camp();return `<div class="cstrip">${C.order.map((s,i)=>{const r=C.res[i];return `<span class="cv ${r?"done":""} ${i===MY.ci?"cur":""}" style="--c:${r?CAP[s]:"#3a474e"}" title="${r?SAMPLES[s].n:"حالة "+(i+1)}"><i></i></span>`}).join("")}</div>`}
 function trailHTML(big){if(!MY.trail.length)return "";return `<div class="trail ${big?"big":""}"><b>13</b>${MY.trail.map(([t,n])=>`<i title="${T(t).t}">${I(t)}</i><b class="${n===1?"one":""}">${n}</b>`).join("")}</div>`}
+
+/* ================= MYSTERY: one clear step at a time ================= */
+function dotsHTML(){return MY.cands.map(s=>`<i style="--c:${CAP[s]}" title="${SAMPLES[s].n}"></i>`).join("")}
+function sceneNow(anim){return MY.last?VIS.render(OUT[R[MY.s][MY.last]].v,anim?{pour:!!DROPC[MY.last],drop:DROPC[MY.last]}:{}):VIS.render({type:"unknown"})}
 function drawMystery(){const c=MY.cands.length;
- $("#mStage").innerHTML=MY.last?resultHTML(MY.s,MY.last,MY.anim):`<div class="stage"><div class="sceneBox">${VIS.render({type:"unknown"})}</div><div class="obs"><span class="lab">Unknown sample ${MY.code}</span><div class="see">أنبوبة مجهولة قدامك</div><div class="why">${I("brain")}<span>ابدأ من <b>«الخطوة الجاية»</b> تحت: اختار تجربة من الاختيارات. كل نتيجة هتشطب من لوحة الأدلة السامبلات اللي متنفعش، لحد ما يفضل سامبل واحد.</span></div></div></div>`;
+ $("#mCase").innerHTML=MY.ci===null?`<span class="pill">تدريب حر</span>`:`<span class="pill">حالة <b>${MY.ci+1}</b> من 13</span><span class="pill lvp">مستوى ${MY.lv.n}: ${MY.lv.name}</span>`;$("#mStrip").innerHTML=MY.ci===null?"":campStrip();
+ $("#mStep").textContent=`خطوة ${Math.min(MY.done.length+(MY.phase==="result"?0:1),99)}`;
+ $("#mLeft").innerHTML=`فاضل <b>${c}</b> ${c===1?"احتمال":"احتمالات"}`;$("#mDots").innerHTML=dotsHTML();
+ const sb=$("#mScene");sb.classList.toggle("cam",MY.phase==="result"&&MY.anim);sb.innerHTML=sceneNow(MY.phase==="result"&&MY.anim);
+ const B=$("#mBody");
+ if(MY.phase==="pick")B.innerHTML=pickHTML();
+ else if(MY.phase==="result")B.innerHTML=resultBody();
+ else if(MY.phase==="name")B.innerHTML=nameHTML();
+ else B.innerHTML="";
  MY.anim=false;
- $("#mShelf").innerHTML=shelfHTML(MY.done,MY.hint);
- $("#mNext").innerHTML=MY.solved?"":(c===1?`<div class="nx-empty ok">فاضل احتمال واحد: <b>${E(SAMPLES[MY.cands[0]].n)}</b>. دوس على الكارت بتاعه في اللوحة عشان تأكّد، أو دوس هنا.</div><button class="btn pri" style="margin-top:10px" id="mConfirm">${I("check")} أكّد إنه ${E(SAMPLES[MY.cands[0]].n)}</button>`:choicesHTML(MY.cands,MY.done));
- $("#mStepNo").textContent=MY.done.length+1;
- $("#mCase").innerHTML=MY.ci===null?`<span class="pill">تدريب حر</span>`:`<span class="pill">حالة <b>${MY.ci+1}</b> من 13</span><span class="pill lvp">مستوى ${MY.lv.n} · ${MY.lv.name}</span>`;$("#mStrip").innerHTML=MY.ci===null?"":campStrip();
- $(".nextP").style.display=MY.lv.n===3&&!MY.solved&&MY.cands.length>1?"none":"";
  $("#mNote").innerHTML=notebookHTML(MY.s,MY.done,MY.anim2?MY.last:null);MY.anim2=false;
- $$("#mNext .choice").forEach(b=>b.onclick=()=>runMystery(b.dataset.t,b));const cf=$("#mConfirm");if(cf)cf.onclick=()=>guess(MY.cands[0]);
- $("#mBoardWrap").classList.toggle("showOut",!!MY.showOut);
- $("#mCount").innerHTML=`<span class="num">${c}</span><span>${c===1?"احتمال فاضل":"احتمالات فاضلة"}</span>`;$("#mSteps").innerHTML=`<b>${MY.done.length}</b> تجربة`;
- $("#mMeter").style.setProperty("--p",((13-c)/12*100)+"%");
- $("#mLive").innerHTML=MY.cands.map(s=>`<span class="lv" style="--c:${CAP[s]}">${E(SAMPLES[s].n)}</span>`).join("")+trailHTML();
- const fresh=MY.fresh||[];MY.fresh=[];const grp=g=>ORDER.filter(s=>SAMPLES[s].grp===g).map(s=>{const out=!MY.cands.includes(s)&&!fresh.includes(s);let rs="";if(out||fresh.includes(s)){const r=Engine.reason(s,MY.obs);if(r)rs=`<b>${T(r.t).t}:</b> هو بيدي «${OUT[r.theirs].see}»`}
-  return `<button class="spec ${out?"out":""} ${MY.solved&&s===MY.s?"win":""}" data-s="${s}" style="--c:${CAP[s]}${fresh.includes(s)?`;--d:${(fresh.indexOf(s)*.07).toFixed(2)}s`:""}"><span class="dot"></span><span class="cn">${SAMPLES[s].n}</span><span class="ca">${SAMPLES[s].ar}</span><span class="rs">${rs}</span></button>`}).join("");
- const em=g=>MY.cands.some(s=>SAMPLES[s].grp===g)?"":"empty";
- $("#mBoard").innerHTML=`<div class="bg ${em("L")}"><span class="lab">Liquids</span>سايل</div><div class="specs ${em("L")}">${grp("L")}</div><div class="bg ${em("S")}"><span class="lab">Soluble solids</span>صلب بيدوب</div><div class="specs ${em("S")}">${grp("S")}</div><div class="bg ${em("I")}"><span class="lab">Insoluble solids</span>صلب مش بيدوب</div><div class="specs ${em("I")}">${grp("I")}</div>`;
- $("#mHow").innerHTML=MY.last?`<span class="hh">${I("hand")} اتعملت إزاي</span>${T(MY.last).how}`:"";
- $("#mOne").classList.toggle("on",c===1&&!MY.solved);
- if(fresh.length)requestAnimationFrame(()=>requestAnimationFrame(()=>fresh.forEach(s=>{const e=$(`#mBoard .spec[data-s="${s}"]`);if(e)e.classList.add("out")})));
- $$("#mShelf .tool").forEach(b=>b.onclick=()=>runMystery(b.dataset.t,b));$$("#mBoard .spec").forEach(b=>b.onclick=()=>guess(b.dataset.s));}
-function runMystery(t,btn){if(MY.solved)return;
- if(MY.done.includes(t)){MY.last=t;drawMystery();return}
+ $("#mCandN").textContent=c;
+ $("#mBoard").innerHTML=ORDER.map(s=>{const out=!MY.cands.includes(s);const r=out?Engine.reason(s,MY.obs):null;return `<div class="cand ${out?"out":""}" style="--c:${CAP[s]}"><span class="dot"></span><span class="en">${SAMPLES[s].n}</span>${r?`<span class="why2">${T(r.t).t}</span>`:""}</div>`}).join("");
+ bindMystery()}
+function pickHTML(){const lv=MY.lv.n,ch=choices(MY.cands,MY.done);
+ if(!ch.length)return `<p class="lead">مفيش تجربة تانية بتفرّق.</p><button class="btn pri big" onclick="MY.phase='name';drawMystery()">مين السامبل؟</button>`;
+ if(lv===1){const x=ch[0],t=T(x.t);return `<div class="ask"><span class="lab">${MY.done.length?"التجربة الجاية":"أول تجربة"}</span><div class="pickOne">${BOT(x.t)}<div><h2>${t.t}</h2><p class="lead">${WHYNOW[x.t]}</p></div></div>
+  <div class="how2">${I("hand")}<span><b>تعملها إزاي:</b> ${t.how}</span></div>
+  <button class="btn pri big wide" data-run="${x.t}">اعمل التجربة ${I("arrow")}</button></div>`}
+ if(lv===2){const opts=shuffle(ch.map(x=>x.t));return `<div class="ask"><span class="lab">انت اللي تختار</span><h2>إيه التجربة اللي عليها الدور؟</h2><p class="lead">فكّر: محتاج تعرف إيه دلوقتي عشان تفرّق بين الـ ${MY.cands.length} احتمالات؟</p>
+  <div class="opts3">${opts.map(t=>`<button class="pk" data-run="${t}">${BOT(t)}<span>${T(t).t}</span></button>`).join("")}</div></div>`}
+ return `<div class="ask"><span class="lab">زي الامتحان</span><h2>اختار التجربة من الرف</h2><p class="lead">مفيش اختيارات جاهزة. اختار انت التجربة اللي هتفرّق بين الـ ${MY.cands.length} احتمالات.</p><div class="shelf full">${shelfHTML(MY.done,MY.hint)}</div>
+  <button class="linkb" onclick="hintMystery()">${I("hint")} محتاج مساعدة؟</button></div>`}
+function resultBody(){const o=OUT[R[MY.s][MY.last]],t=T(MY.last),gone=MY.fresh||[];
+ return `<div class="res"><span class="lab">${t.en}</span><h2 class="see2">${o.see}</h2>
+ <div class="write"><div class="wl">${I("pen")} تكتب في الورقة</div><div class="wt">${o.w}</div></div>
+ <details class="whyd"><summary>${I("brain")} ليه حصل كده؟</summary><p>${o.why}</p></details>
+ ${gone.length?`<div class="gone"><span>اتشطب بسبب النتيجة دي:</span>${gone.map((s,k)=>`<s style="--d:${(k*.08+.9).toFixed(2)}s;--c:${CAP[s]}" class="en">${SAMPLES[s].n}</s>`).join("")}</div>`:`<div class="gone none">${o.na?"التجربة دي مش بتتعمل للسامبل ده، فسطرها في الريبورت فاضي.":"النتيجة دي ماشطبتش حاجة جديدة."}</div>`}
+ <button class="btn pri big wide" id="mGo">${MY.cands.length===1?"مين السامبل؟":"الخطوة الجاية"} ${I("arrow")}</button></div>`}
+function nameHTML(){if(!MY.nameOpts){const others=shuffle(ORDER.filter(s=>s!==MY.s));const near=others.filter(s=>SAMPLES[s].grp===SAMPLES[MY.s].grp);MY.nameOpts=shuffle([MY.s,...[...near,...others].filter((v,k,a)=>a.indexOf(v)===k).slice(0,2)])}
+ return `<div class="ask"><span class="lab">آخر سؤال</span><h2>مين السامبل؟</h2><p class="lead">بص على ورقتك. أنهي واحد من دول بيدي كل النتايج دي؟</p>
+ <div class="names">${MY.nameOpts.map(s=>`<button class="nm2" data-s="${s}" style="--c:${CAP[s]}"><span class="dot"></span><span class="en">${SAMPLES[s].n}</span><span class="ar2">${SAMPLES[s].ar}</span></button>`).join("")}</div><div id="nFb"></div></div>`}
+function bindMystery(){$$("#mBody [data-run]").forEach(b=>b.onclick=()=>runMystery(b.dataset.run,b));$$("#mBody .tool").forEach(b=>b.onclick=()=>runMystery(b.dataset.t,b));
+ const g=$("#mGo");if(g)g.onclick=()=>{MY.phase=MY.cands.length===1?"name":"pick";drawMystery();$("#mCard").scrollIntoView({behavior:"smooth",block:"start"})};
+ $$("#mBody .nm2").forEach(b=>b.onclick=()=>guess(b.dataset.s,b))}
+function runMystery(t,btn){if(MY.solved||MY.busy)return;
+ if(MY.done.includes(t))return;
  if(!Engine.ok(t,MY.done)){SND.bad();toast(NEEDWHY[t],"warn");return}
- if(MY.busy)return;MY.busy=true;SND.click();
- fly(btn||document.createElement("i"),$("#mStage"),()=>{MY.busy=false;
- const k=Engine.res(MY.s,t),o=OUT[k];MY.done.push(t);MY.obs.push([t,k]);const before=MY.cands.length,prev=[...MY.cands];MY.cands=Engine.filter(MY.cands,MY.obs);MY.fresh=prev.filter(x=>!MY.cands.includes(x));MY.last=t;MY.hint=null;MY.anim=true;MY.anim2=true;MY.trail.push([t,MY.cands.length]);
- o.v.type==="bubbles"?SND.bub():SND.glass();const gone=before-MY.cands.length;drawMystery();roll($("#mCount .num"),before,MY.cands.length);
- toast(gone?`النتيجة شالت <b>${gone}</b> ${gone>1?"احتمالات":"احتمال"}. فاضل <b>${MY.cands.length}</b>.`:(o.na?"التجربة دي مش بتتعمل للسامبل ده، وسطرها في الريبورت فاضي أو Not applied.":"التجربة دي ماشالتش أي احتمال. اختار أداة بتفرّق بين الباقيين."),gone?"good":"");
- if(window.innerWidth<900)$("#mStage").scrollIntoView({behavior:"smooth",block:"start"})})}
-function hintMystery(){if(MY.solved)return;const b=Engine.best(MY.cands,MY.done);if(!b){toast("مفيش أداة كمان بتفرّق. اختار السامبل من لوحة الأدلة.");return}MY.hint=b;MY.hints++;const g=Engine.split(MY.cands,b);drawMystery();
- toast(`استخدم <b>${T(b).t}</b>: هتقسم الـ ${MY.cands.length} احتمالات لـ <b>${Object.keys(g).length}</b> مجموعات.`,"tip",4400)}
-function guess(s){if(MY.solved)return;
- if(!MY.cands.includes(s)){toast("السامبل ده اتشال بدليل. السبب مكتوب على الكارت.","warn");return}
- if(s===MY.s&&MY.cands.length===1){win();return}
- if(s===MY.s){toast(`ممكن، بس لسه فيه <b>${MY.cands.length-1}</b> ${MY.cands.length>2?"احتمالات تانية بتدي":"احتمال تاني بيدي"} نفس النتايج. في الامتحان لازم تكون متأكد، اعمل تجربة كمان.`,"tip",4400);return}
- MY.wrong++;SND.bad();const el=$(`#mBoard .spec[data-s="${s}"]`);el.classList.add("wrong");setTimeout(()=>el.classList.remove("wrong"),500);
- const b=Engine.best([s,MY.s],[...MY.done]);toast(`مش هو. ${b?`فيه أداة بتفرّق بينه وبين السامبل بتاعك: <b>${T(b).t}</b>.`:""}`,"warn",4200)}
+ const ch=choices(MY.cands,MY.done);if(MY.lv.n===2&&ch.length&&t!==ch[0].t)toast(`ماشي. بس الترتيب في الاسكيما كان <b>${T(ch[0].t).t}</b>.`,"tip",3600);
+ MY.busy=true;SND.click();
+ fly(btn||document.createElement("i"),$("#mCard"),()=>{MY.busy=false;const k=Engine.res(MY.s,t),o=OUT[k];MY.done.push(t);MY.obs.push([t,k]);const prev=[...MY.cands];MY.cands=Engine.filter(MY.cands,MY.obs);MY.fresh=prev.filter(x=>!MY.cands.includes(x));MY.last=t;MY.hint=null;MY.anim=true;MY.anim2=true;MY.trail.push([t,MY.cands.length]);MY.phase="result";
+  o.v.type==="bubbles"?SND.bub():SND.glass();drawMystery();roll($("#mLeft b"),prev.length,MY.cands.length);$("#mCard").scrollIntoView({behavior:"smooth",block:"start"})})}
+function hintMystery(){const b=Engine.best(MY.cands,MY.done);if(!b)return;MY.hint=b;MY.hints++;drawMystery();toast(`جرّب <b>${T(b).t}</b>: ${WHYNOW[b]}`,"tip",4200)}
+function guess(s,btn){if(MY.solved)return;if(s===MY.s){btn.classList.add("ok");setTimeout(win,500);return}
+ MY.wrong++;SND.bad();btn.classList.add("no");const r=Engine.reason(s,MY.obs);$("#nFb").innerHTML=`<div class="why fb r">${I("x")}<span>${r?`لأ. ${E(SAMPLES[s].n)} في <b>${T(r.t).t}</b> بيدي «${OUT[r.theirs].see}»، وانت شفت «${OUT[r.seen].see}».`:"لأ."}</span></div>`}
 function win(){MY.solved=true;SND.win();drawMystery();const par=Engine.par(MY.s),n=MY.done.length;MY.score={n,par};
  setTimeout(()=>modal(`<div class="mhead"><div class="ring" style="--c:${CAP[MY.s]}">${I("check")}</div><span class="lab">${MY.ci===null?"Identified":"Case "+(MY.ci+1)+" of 13 · identified"}</span><h2>${E(SAMPLES[MY.s].n)}</h2><p class="muted">${SAMPLES[MY.s].ar} · ${KEY[MY.s]}</p></div>
  ${trailHTML(true)}<p class="cap2">عدد الاحتمالات اللي فضلت بعد كل تجربة</p>
@@ -194,9 +205,9 @@ function cert(){let nm="";try{nm=localStorage.getItem("organic-lab-name")||""}ca
 /* ================= ONBOARDING ================= */
 const TOUR=[
  {v:{type:"unknown"},h:"هتاخد سامبل مجهول",p:"زي الامتحان بالظبط: أنبوبة فيها واحد من الـ 13 سامبل، وانت مش عارف هو إيه."},
- {v:{type:"bubbles"},h:"اختار تجربة",p:"تحت البنش فيه <b>«الخطوة الجاية»</b>: 2 أو 3 اختيارات ذكية، وكل واحد مكتوب جنبه هو مفيد ليه. تقدر كمان تفتح الرف كله وتختار بنفسك."},
+ {v:{type:"bubbles"},h:"اختار تجربة",p:"في الأول اللعبة بتقولك <b>التجربة الجاية</b> وبتتعمل إزاي، وانت تدوس <b>«اعمل التجربة»</b>. وكل ما المستوى يعلى، انت اللي بتختار التجربة."},
  {v:{type:"liquid",fill:"#7c3aed",glow:1},h:"شوف النتيجة، واقرا تكتب إيه",p:"النتيجة بتظهر على البنش، ومعاها <b>الجملة اللي بتتكتب في الورقة</b> بالإنجليزي زي الاسكيما، و<b>ليه</b> حصل كده."},
- {v:{type:"elem",e:[1,1,0]},h:"اللوحة بتشطب لوحدها",p:"كل سامبل مش ماشي مع النتيجة بيتشطب، ومكتوب عليه السبب. لما يفضل واحد، أكّده و<b>اكتب الريبورت</b> سطر سطر."}];
+ {v:{type:"elem",e:[1,1,0]},h:"الاحتمالات بتتشطب لوحدها",p:"كل سامبل مش ماشي مع النتيجة بيتشطب. لما يفضل واحد، اللعبة بتسألك <b>«مين السامبل؟»</b>، وبعدها تكتب سطور الريبورت."}];
 let tourI=0;
 function tour(i=0){tourI=i;const s=TOUR[i];modal(`<div class="tour"><div class="tv">${VIS.render(s.v)}</div><div class="tdots">${TOUR.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</div><span class="lab">خطوة ${i+1} من ${TOUR.length}</span><h2>${s.h}</h2><p>${s.p}</p>
  <div class="row" style="justify-content:space-between"><button class="btn ghost" onclick="endTour()">تخطي</button><button class="btn pri" onclick="${i<TOUR.length-1?`tour(${i+1})`:"endTour(1)"}">${i<TOUR.length-1?"التالي":"يلا نبدأ"} ${I("arrow")}</button></div></div>`)}
