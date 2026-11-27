@@ -300,6 +300,8 @@ details.full{margin-top:18px}details.full>summary{cursor:pointer;color:var(--mut
 .mrows{display:grid;gap:8px}.mr{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg2);font-size:14.5px}.mr b{font:700 15px var(--fd);min-width:110px;color:#cfdcff}.mr span{border:1px solid var(--line2);border-radius:10px;padding:3px 10px;background:var(--s2)}.mr em{font:600 14px var(--fe);font-style:normal;color:var(--ink)}
 [hidden]{display:none!important}
 .wk>*{min-width:0}.wkc{min-width:0}.mr span{max-width:100%}
+
+@media(max-width:600px){.wk{flex-direction:column;align-items:stretch;gap:10px;padding:14px}.wk .btn{justify-content:center;width:100%}.wkc .pill{white-space:normal}}
 </style></head><body>
 <header class="top"><button class="brand" onclick="go('home')" aria-label="الرئيسية"><span class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M12 4h8M13.5 4v8L6.5 25a2.6 2.6 0 0 0 2.3 3.8h14.4a2.6 2.6 0 0 0 2.3-3.8L18.5 12V4" stroke="#6d97ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.2 21h13.6l2.3 4.2a2.6 2.6 0 0 1-2.3 3.6H9.2a2.6 2.6 0 0 1-2.3-3.6z" fill="#9b7bff" opacity=".55"/></svg></span><span class="bt"><small>The Organic Lab</small><span>بنش التعرّف</span></span></button>
 <nav class="nav"><button data-go="home" class="on" data-ic="home"><span>الرئيسية</span></button><button data-go="mystery" data-ic="target"><span>سامبل مجهول</span></button><button data-go="free" data-ic="flask"><span>المعمل الحر</span></button><button data-go="quick" data-ic="bolt"><span>جولة سريعة</span></button><button data-go="ref" data-ic="doc"><span>الأرشيف</span></button></nav>
@@ -784,27 +786,31 @@ function drawFree(){const s=FB.s;$("#fTitle").innerHTML=`<span class="dot" style
  $$("#fShelf .tool").forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(!Engine.ok(t,FB.done)&&!FB.done.includes(t)){toast(NEEDWHY[t],"warn");SND.bad();return}if(FB.busy)return;const go2=()=>{FB.busy=false;if(!FB.done.includes(t)){FB.done.push(t);FB.anim=true}FB.last=t;OUT[R[s][t]].v.type==="bubbles"?SND.bub():SND.glass();drawFree();if(window.innerWidth<900)$("#fStage").scrollIntoView({behavior:"smooth",block:"start"})};if(FB.done.includes(t)){go2();return}FB.busy=true;SND.click();fly(b,$("#fStage"),go2)});
  $("#fKey").innerHTML=`<b>تعرفه من:</b> ${KEY[s]}`;$("#fSheet").innerHTML=sheetHTML(s);}
 /* ================= WEAK SPOTS ================= */
-const LNAME=t=>t==="form"?"Condition":t==="col"?"Colour":T(t).en;
+const LNAME=t=>t==="form"?"Condition":t==="col"?"Colour":(T(t)||{en:t}).en;
 function weakList(){const m=STORE.d.miss||{};return Object.entries(m).filter(([,n])=>n>0).sort((x,y)=>y[1]-x[1]).slice(0,4)}
 function renderWeak(){const el=$("#weak");if(!el)return;const w=weakList();
  el.innerHTML=w.length?`<div class="wk"><div><h3>أكتر حاجات بتغلط فيها</h3><p class="muted small">اللعبة بتسجّل غلطاتك، والجولة السريعة بتركّز عليها.</p></div><div class="wkc">${w.map(([t,n])=>`<span class="pill"><b>${n}×</b> ${LNAME(t)}</span>`).join("")}</div><button class="btn soft" onclick="startQuick(1)">${I("bolt")} جولة على غلطاتي</button></div>`:""}
 /* ================= MODE 3: QUICK ================= */
 const QK={};
-function makeQ(){const ty=QK.focus?["which","write","result"][Math.floor(Math.random()*3)]:["which","write","result","form"][Math.floor(Math.random()*4)];
- if(ty==="form"){const s=ORDER.filter(x=>SAMPLES[x].grp!=="L")[Math.floor(Math.random()*9)];const opts=lineOptions(s,"form");return {vis:OUT[R[s].look].v,q:`السامبل ${E(SAMPLES[s].n)}: هتكتب إيه في سطر <b>Condition</b>؟`,opts:opts.map(o=>({h:o.w,ok:o.ok,en:1})),why:FORMWHY[s]}}const valid=[];
- ORDER.forEach(s=>TESTS.forEach(t=>{if(QK.focus&&!QK.focus.includes(t.id))return;const k=R[s][t.id];if(!OUT[k].na&&!(t.id==="smell"&&k==="odorless"))valid.push([s,t.id])}));if(!valid.length)ORDER.forEach(s=>TESTS.forEach(t=>{const k=R[s][t.id];if(!OUT[k].na)valid.push([s,t.id])}));
- for(let tries=0;tries<80;tries++){const [s,t]=valid[Math.floor(Math.random()*valid.length)];const k=R[s][t];
-  if(ty==="which"){const same=ORDER.filter(x=>R[x][t]===k),diff=ORDER.filter(x=>R[x][t]!==k);if(same.length>2||diff.length<3)continue;const right=same[Math.floor(Math.random()*same.length)];const opts=shuffle([right,...shuffle(diff).slice(0,3)]);
+function makeQ(depth=0){const F=QK.focus;
+ const kinds=F?[...(F.some(t=>TESTS.some(x=>x.id===t))?["which","write","result"]:[]),...(F.includes("form")?["form"]:[]),...(F.includes("col")?["col"]:[])]:["which","write","result","form"];
+ const ty=kinds[Math.floor(Math.random()*kinds.length)]||"result";
+ if(ty==="form"||ty==="col"){const pool=ty==="form"?ORDER.filter(x=>SAMPLES[x].grp!=="L"):ORDER;const s=pool[Math.floor(Math.random()*pool.length)];const opts=lineOptions(s,ty);
+  return {vis:OUT[R[s].look].v,q:`السامبل ${E(SAMPLES[s].n)}: هتكتب إيه في سطر <b>${ty==="form"?"Condition":"Colour"}</b>؟`,opts:opts.map(o=>({h:o.w,ok:o.ok,en:1})),why:opts.find(o=>o.ok).why}}
+ const valid=[];ORDER.forEach(s=>TESTS.forEach(t=>{if(F&&!F.includes(t.id))return;const k=R[s][t.id];if(!OUT[k].na&&!(t.id==="smell"&&k==="odorless"))valid.push([s,t.id])}));
+ for(let tries=0;tries<120&&valid.length;tries++){const [s,t]=valid[Math.floor(Math.random()*valid.length)];const k=R[s][t];const T2=ty==="which"&&tries>40?"result":ty;
+  if(T2==="which"){const same=ORDER.filter(x=>R[x][t]===k),diff=ORDER.filter(x=>R[x][t]!==k);if(same.length>2||diff.length<3)continue;const right=same[Math.floor(Math.random()*same.length)];const opts=shuffle([right,...shuffle(diff).slice(0,3)]);
    return {vis:OUT[k].v,t,q:`عملت <b>${T(t).t}</b> وشفت: «${OUT[k].see}». مين من دول ممكن يكون السامبل؟`,opts:opts.map(x=>({h:E(SAMPLES[x].n),ok:x===right,en:1})),why:`${E(SAMPLES[right].n)}: ${KEY[right]}`}}
-  const others=[...new Set(ORDER.map(x=>R[x][t]))].filter(x=>x!==k&&!OUT[x].na&&OUT[x].w!==OUT[k].w);if(others.length<2)continue;const opts=shuffle([k,...shuffle(others).slice(0,3)]);
-  if(ty==="write")return {vis:OUT[k].v,t,q:`في <b>${T(t).t}</b> شفت: «${OUT[k].see}». هتكتب إيه في الورقة؟`,opts:opts.map(x=>({h:OUT[x].w,ok:x===k,en:1})),why:OUT[k].why};
+  const others=[...new Set(ORDER.map(x=>R[x][t]))].filter(x=>x!==k&&OUT[x].w!==OUT[k].w&&(T2==="result"||!OUT[x].na));if(others.length<1)continue;const opts=shuffle([k,...shuffle(others).slice(0,3)]);
+  if(T2==="write")return {vis:OUT[k].v,t,q:`في <b>${T(t).t}</b> شفت: «${OUT[k].see}». هتكتب إيه في الورقة؟`,opts:opts.map(x=>({h:OUT[x].w,ok:x===k,en:1})),why:OUT[k].why};
   return {vis:null,q:`السامبل ${E(SAMPLES[s].n)}: إيه اللي هتشوفه في <b>${T(t).t}</b>؟`,opts:opts.map(x=>({h:OUT[x].see,ok:x===k})),why:OUT[k].why}}
- return makeQ()}
-function startQuick(focus){QK.focus=focus?weakList().map(x=>x[0]).filter(t=>TESTS.some(T0=>T0.id===t)):null;if(QK.focus&&!QK.focus.length)QK.focus=null;QK.i=0;QK.ok=0;QK.n=10;QK.q=makeQ();go("quick");drawQuick()}
+ if(depth<1){const f=QK.focus;QK.focus=null;const q=makeQ(depth+1);QK.focus=f;return q}
+ return {vis:null,q:`Glycerol: إيه حالته؟`,opts:[{h:"سايل تقيل (viscous)",ok:true},{h:"سايل خفيف (mobile)",ok:false}],why:OUT.liqVisc.why}}
+function startQuick(focus){QK.focus=focus?weakList().map(x=>x[0]).filter(t=>t==='form'||t==='col'||TESTS.some(T0=>T0.id===t)):null;if(QK.focus&&!QK.focus.length)QK.focus=null;QK.i=0;QK.ok=0;QK.n=10;QK.q=makeQ();go("quick");drawQuick()}
 window.askReset=()=>askReset();
 function drawQuick(){if(QK.i>=QK.n){const p=QK.ok;STORE.d.quick=Math.max(STORE.d.quick||0,p);STORE.save();SND.win();const st=p>=9?3:p>=7?2:p>=5?1:0;
   $("#qBody").innerHTML=`<div class="mhead"><div class="stars">${[0,1,2].map(i=>`<span class="${i<st?"on":""}">★</span>`).join("")}</div><span class="lab">Drill complete</span><h2>${p} من ${QK.n}</h2><p class="muted">${p>=8?"انت فاهم الملاحظات كويس.":"راجع السامبلات في المعمل الحر، وارجع جرّب تاني."}</p><div class="row" style="justify-content:center"><button class="btn pri" onclick="startQuick()">${I("redo")} جولة تانية</button><button class="btn" onclick="go('home')">${I("home")} الرئيسية</button></div></div>`;return}
- const Q=QK.q;$("#qBody").innerHTML=`<div class="qhead"><div><span class="lab">Quick drill</span><h2>سؤال ${QK.i+1}</h2></div><span class="pill">${QK.ok} صح</span></div><div class="bar"><i style="width:${QK.i/QK.n*100}%"></i></div>
+ const Q=QK.q;$("#qBody").innerHTML=`<div class="qhead"><div><span class="lab">${QK.focus?"Your weak spots":"Quick drill"}</span><h2>${QK.focus?"جولة على غلطاتك · ":""}سؤال ${QK.i+1}</h2></div><span class="pill">${QK.ok} صح</span></div><div class="bar"><i style="width:${QK.i/QK.n*100}%"></i></div>
  <div class="card">${Q.vis?`<div class="qvis">${VIS.render(Q.vis,{pour:!!DROPC[Q.t],drop:DROPC[Q.t]})}</div>`:""}<div class="qq">${Q.q}</div>${Q.opts.map((o,j)=>`<button class="opt ${o.en?"":"ar"}" data-j="${j}">${o.h}</button>`).join("")}<div id="qFb"></div></div>`;
  $$("#qBody .opt").forEach(b=>b.onclick=()=>{if($("#qBody .opt.ok"))return;const o=Q.opts[+b.dataset.j];$$("#qBody .opt").forEach((x,j)=>{if(Q.opts[j].ok)x.classList.add("ok")});if(o.ok){QK.ok++;SND.click()}else{b.classList.add("no");SND.bad()}
   $("#qFb").innerHTML=`<div class="why fb ${o.ok?"g":"r"}">${I(o.ok?"check":"x")}<span>${Q.why}</span></div><button class="btn pri" id="qN">التالي ${I("arrow")}</button>`;$("#qN").onclick=()=>{QK.i++;QK.q=makeQ();drawQuick()}})}
