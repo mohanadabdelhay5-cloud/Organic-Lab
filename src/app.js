@@ -45,13 +45,19 @@ function notebookHTML(s,done,fresh){const rows=NB.filter(([t])=>done.includes(t)
  return `<div class="paper"><div class="ph2">General Scheme for Organic Compound<span>( ${MY.solved?SAMPLES[s].n:"?"} )</span></div>${rows||'<div class="nr empty">الريبورت بتاعك هيتكتب هنا سطر سطر مع كل تجربة.</div>'}</div>`}
 /* ================= SMART NEXT STEP ================= */
 const WHYNOW={look:"أسهل ملاحظة: صلب ولا سايل؟ ولونه إيه؟",smell:"الريحة بتكشف السوايل على طول: تفاح، خل، نفّاذة.",water:"أهم سؤال في الأول: بيدوب في المية ولا لأ؟ ده بيحدد مجموعته.",litmus:"حمضي ولا متعادل؟ في نفس أنبوبة الذوبان.",cuso4:"السايل فيه مية ولا لأ؟",alk:"للي مدابش: بيدوب في القلوي يبقى حمض.",sodaC:"ريحة على البارد بتكشف أملاح الأمونيوم والأنيلين.",sodaH:"ريحة بعد التسخين: سكر محروق، أو فينول، أو بنزين.",naco3:"فيه فوران؟ يبقى فيه حمض قوي (COOH).",fecl3:"اللون مع FeCl₃ بيحدد السامبل في أغلب الحالات.",elem:"N و S بيكشفوا الأنيلين والأمونيوم."};
+/* the scheme's own identification map (slides 2-5): which test decides next */
+function flowNext(done){const has=t=>done.includes(t),k=t=>R[MY.s][t];
+ if(!has("look"))return "look";
+ if(SAMPLES[MY.s].grp==="L"||k("look")==="liqVisc"||k("look")==="liqMob"){if(k("look")==="liqVisc")return null;if(!has("water"))return "water";if(k("water")==="immTop")return null;if(!has("naco3"))return "naco3";return null}
+ if(!has("water"))return "water";
+ if(k("water")==="soluble"){if(!has("litmus"))return "litmus";if(!has("fecl3"))return "fecl3";return null}
+ if(!has("naco3"))return "naco3";if(k("naco3")==="noEff")return null;if(!has("fecl3"))return "fecl3";return null}
 function choices(c,done){const all=[];TESTS.forEach((T0,i)=>{const t=T0.id;if(done.includes(t)||!Engine.ok(t,done))return;const g=Engine.split(c,t),n=Object.keys(g).length;if(n<2)return;all.push({t,n,mx:Math.max(...Object.values(g).map(x=>x.length)),i})});
- const main=all.filter(x=>x.t!=="elem"),pool=main.length?main:all;if(!pool.length)return [];
- const order=[...pool].sort((x,y)=>x.i-y.i),best=[...pool].sort((x,y)=>y.n-x.n||x.mx-y.mx||x.i-y.i)[0];
- const out=[Object.assign({},order[0],{tag:"order"})];if(best.t!==order[0].t)out.push(Object.assign({},best,{tag:"best"}));else out[0].tag="both";
- for(const x of order){if(out.length>=3)break;if(!out.some(y=>y.t===x.t))out.push(x)}return out}
+ if(!all.length)return [];const f=flowNext(done),fx=all.find(x=>x.t===f);
+ const rest=all.filter(x=>x!==fx).sort((x,y)=>y.n-x.n||x.mx-y.mx||x.i-y.i);
+ const out=fx?[Object.assign({},fx,{tag:"order"}),...rest]:rest.map((x,k)=>k?x:Object.assign({},x,{tag:"best"}));return out.slice(0,3)}
 function choicesHTML(c,done){const ch=choices(c,done);if(!ch.length)return `<div class="nx-empty">مفيش أداة تانية بتفرّق. اختار السامبل من لوحة الأدلة.</div>`;
- const TG={order:'<span class="tag t2">الخطوة الجاية في الاسكيما</span>',best:'<span class="tag">الأسرع</span>',both:'<span class="tag">الخطوة الجاية في الاسكيما · والأسرع</span>'};
+ const TG={order:'<span class="tag">خريطة الاسكيما</span>',best:'<span class="tag">الأسرع</span>',both:'<span class="tag">الخطوة الجاية في الاسكيما · والأسرع</span>'};
  const lite=MY.lv&&MY.lv.n===2;
  return ch.map((x,j)=>`<button class="choice ${j===0&&!lite?"best":""} ${lite?"lite":""}" data-t="${x.t}">${BOT(x.t)}<span class="cb"><span class="ct">${T(x.t).t}${lite?"":(TG[x.tag]||"")}</span><span class="cw">${WHYNOW[x.t]}</span><span class="cn2">بتقسم الـ ${c.length} لـ ${x.n} ${x.n>2?"مجموعات":"مجموعتين"}</span></span></button>`).join("")}
 /* ================= MODE 1: MYSTERY ================= */
@@ -111,7 +117,7 @@ function bindMystery(){$$("#mBody [data-run]").forEach(b=>b.onclick=()=>runMyste
 function runMystery(t,btn){if(MY.solved||MY.busy)return;
  if(MY.done.includes(t))return;
  if(!Engine.ok(t,MY.done)){SND.bad();toast(NEEDWHY[t],"warn");return}
- const ch=choices(MY.cands,MY.done);if(MY.lv.n===2&&ch.length&&t!==ch[0].t)toast(`ماشي. بس الترتيب في الاسكيما كان <b>${T(ch[0].t).t}</b>.`,"tip",3600);
+ const ch=choices(MY.cands,MY.done);if(MY.lv.n===2&&ch.length&&ch[0].tag==="order"&&t!==ch[0].t)toast(`ماشي. بس خريطة الاسكيما كانت هتختار <b>${T(ch[0].t).t}</b>.`,"tip",3600);
  MY.busy=true;SND.click();
  fly(btn||document.createElement("i"),$("#mCard"),()=>{MY.busy=false;const k=Engine.res(MY.s,t),o=OUT[k];MY.done.push(t);MY.obs.push([t,k]);const prev=[...MY.cands];MY.cands=Engine.filter(MY.cands,MY.obs);MY.fresh=prev.filter(x=>!MY.cands.includes(x));MY.last=t;MY.hint=null;MY.anim=true;MY.anim2=true;MY.trail.push([t,MY.cands.length]);MY.phase="result";
   o.v.type==="bubbles"?SND.bub():SND.glass();drawMystery();roll($("#mLeft b"),prev.length,MY.cands.length);$("#mCard").scrollIntoView({behavior:"smooth",block:"start"})})}
