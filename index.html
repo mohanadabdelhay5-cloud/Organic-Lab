@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1416">
 <title>Organic Lab Bench</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Instrument+Serif:ital@0;1&family=Amiri+Quran&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Instrument+Serif:ital@0;1&family=Amiri:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>/* VOICE  occasion: a calm, expensive bench game for one student the night before the lab exam
    IDEA   a real organic bench: slate worktop, wooden rack, paper-labelled reagent bottles, a case wall of 13 specimens
    PICTURE the test tube scene, large, where every reagent visibly lands and reacts
@@ -218,9 +218,9 @@ details.shelfWrap:not([open])>summary{border-bottom:none}.chev{font-size:18px;co
 
 /* verse */
 .verse{text-align:center;padding:22px 16px 20px;margin:-4px 0 20px;border-radius:22px;border:1px solid #2d3b34;background:radial-gradient(600px 160px at 50% 0%,#c9a95e22,transparent 70%),#121815}
-.ayah{font:400 clamp(28px,4.4vw,40px)/1.9 "Amiri Quran","Amiri",serif;color:#efdcae;letter-spacing:0}
-.vref{font-size:13px;color:#9c8f6e;margin-top:-4px}
-.wish{margin-top:10px;font:600 16px var(--fd);color:var(--ink)}
+.ayah{font:700 clamp(30px,4.6vw,42px)/2 "Amiri","Traditional Arabic","Times New Roman",serif;color:#efdcae;letter-spacing:0;word-spacing:.08em;font-feature-settings:normal;font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;padding-top:.1em}
+.vref{font:500 13.5px/1.6 "IBM Plex Sans Arabic",sans-serif;color:#a89a74;margin-top:-2px;font-variant-numeric:normal}.vref .dot{margin:0 6px;opacity:.7}
+.wish{text-wrap:balance;max-width:34em;margin-left:auto;margin-right:auto;margin-top:10px;font:600 16px var(--fd);color:var(--ink)}
 /* camera */
 .sceneBox.cam svg{animation:cam 2.2s cubic-bezier(.4,0,.2,1) both;transform-origin:50% 42%}
 @keyframes cam{0%{transform:scale(1)}30%{transform:scale(1.16)}75%{transform:scale(1.16)}100%{transform:scale(1)}}
@@ -317,7 +317,7 @@ details.full{margin-top:18px}details.full>summary{cursor:pointer;color:var(--mut
 <span class="sp"></span><span class="prog" id="prog"></span><button class="ibtn" id="helpBtn" aria-label="طريقة اللعب" title="طريقة اللعب"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button><button class="ibtn" id="snd"></button></header>
 <main>
 <section class="scr on" id="home">
- <div class="verse"><div class="ayah" lang="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</div><div class="vref">سورة طه · الآية 114</div><div class="wish">بالتوفيق يا شباب في امتحان المعمل، ربنا يكتبلكم النجاح ويثبّت اللي ذاكرتوه.</div></div>
+ <div class="verse"><div class="ayah" lang="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</div><div class="vref">سورة طه <span class="dot">·</span> الآية ١١٤</div><div class="wish">بالتوفيق يا شباب في امتحان المعمل، ربنا يكتبلكم النجاح ويثبّت اللي ذاكرتوه.</div></div>
  <div class="hero"><div>
   <span class="lab">Organic chemistry, level 1 · identification scheme</span>
   <h1>اكتشف أي سامبل<br><em>بالدليل، مش بالتخمين.</em></h1>
@@ -856,6 +856,7 @@ function boot(){STORE.load();try{SND.on=localStorage.getItem("organic-lab-snd")=
  $("#helpBtn").onclick=()=>tour(0);
  let seen=null;try{seen=localStorage.getItem("organic-lab-tour")}catch(e){}if(!seen)setTimeout(()=>tour(0),500)}
 boot();
+
 
 Object.assign(window,{go,startMystery,openFree,startQuick,openRef,hintMystery,startReport,closeModal,toast,MY,FB,QK,RP,drawFree,Engine,tour,endTour,cert,STORE,camp,campDone,drawMystery,askReset});
  if(innerWidth<940){const a=document.querySelector('#mNoteD'),b=document.querySelector('#mCandD');if(a)a.open=false;if(b)b.open=false}
