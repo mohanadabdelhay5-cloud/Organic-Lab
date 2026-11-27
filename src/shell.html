@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1416">
+<title>Organic Lab Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Instrument+Serif:ital@0;1&family=Amiri+Quran&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>/*CSS*/</style></head><body>
+<header class="top"><button class="brand" onclick="go('home')" aria-label="الرئيسية"><span class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M12 4h8M13.5 4v8L6.5 25a2.6 2.6 0 0 0 2.3 3.8h14.4a2.6 2.6 0 0 0 2.3-3.8L18.5 12V4" stroke="#6d97ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.2 21h13.6l2.3 4.2a2.6 2.6 0 0 1-2.3 3.6H9.2a2.6 2.6 0 0 1-2.3-3.6z" fill="#9b7bff" opacity=".55"/></svg></span><span class="bt"><small>The Organic Lab</small><span>بنش التعرّف</span></span></button>
+<nav class="nav"><button data-go="home" class="on" data-ic="home"><span>الرئيسية</span></button><button data-go="mystery" data-ic="target"><span>سامبل مجهول</span></button><button data-go="free" data-ic="flask"><span>المعمل الحر</span></button><button data-go="quick" data-ic="bolt"><span>جولة سريعة</span></button><button data-go="ref" data-ic="doc"><span>الأرشيف</span></button></nav>
+<span class="sp"></span><span class="prog" id="prog"></span><button class="ibtn" id="helpBtn" aria-label="طريقة اللعب" title="طريقة اللعب"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button><button class="ibtn" id="snd"></button></header>
+<main>
+<section class="scr on" id="home">
+ <div class="verse"><div class="ayah" lang="ar">وَقُل رَّبِّ زِدْنِي عِلْمًا</div><div class="vref">سورة طه · الآية 114</div><div class="wish">بالتوفيق يا شباب في امتحان المعمل، ربنا يكتبلكم النجاح ويثبّت اللي ذاكرتوه.</div></div>
+ <div class="hero"><div>
+  <span class="lab">Organic chemistry, level 1 · identification scheme</span>
+  <h1>اكتشف أي سامبل<br><em>بالدليل، مش بالتخمين.</em></h1>
+  <p>الـ 13 سامبل وكل تجارب الاسكيما على بنش واحد. كل نتيجة بتشيل الاحتمالات الغلط قدامك، لحد ما يفضل السامبل الصح، وبعدها تكتب الريبورت.</p>
+  <div class="row"><button class="btn pri" onclick="startMystery()" data-ic="target">ابدأ بسامبل مجهول</button><button class="btn" onclick="openFree()" data-ic="flask">المعمل الحر</button></div>
+  <div class="rackline" id="rack"></div><div class="rk-txt" id="progTxt"></div><button class="btn soft" id="certBtn" hidden onclick="cert()" style="margin-top:12px">شهادة جاهز للامتحان</button></div>
+  <div class="heroScene" id="heroScene"></div></div>
+ <section class="how"><div class="howh"><h2>إزاي بتلعب؟</h2><span class="lab">Four steps, two minutes</span><button class="btn ghost" onclick="tour(0)">شوف الجولة</button></div>
+ <div class="steps">
+  <div class="stp"><b>1</b><h3>سامبل مجهول</h3><p>بتاخد أنبوبة فيها سامبل من الـ 13، زي الامتحان.</p></div>
+  <div class="stp"><b>2</b><h3>اختار تجربة</h3><p>اللعبة بتديك 2 أو 3 اختيارات ذكية في كل خطوة، وكل اختيار مكتوب جنبه ليه.</p></div>
+  <div class="stp"><b>3</b><h3>شوف واكتب</h3><p>النتيجة على البنش، والجملة اللي هتكتبها في الورقة، وسببها.</p></div>
+  <div class="stp"><b>4</b><h3>اللوحة بتشطب</h3><p>لما يفضل سامبل واحد، أكّده، واكتب الريبورت سطر سطر.</p></div>
+ </div></section>
+ <div class="modes">
+  <button class="mode feat" data-b="fecl3" onclick="startMystery()"><b>سامبل مجهول</b><span class="lab">Evidence wall</span><span class="md">زي الامتحان بالظبط. كل أداة بتستخدمها بتشيل السامبلات اللي متنفعش، والهدف تعرفه في أقل عدد تجارب.</span></button>
+  <button class="mode" data-b="water" onclick="openFree()"><b>المعمل الحر</b><span class="lab">Free bench</span><span class="md">اختار أي سامبل وجرّب عليه أي أداة. تشوف النتيجة، وبتكتب إيه، وليه.</span></button>
+  <button class="mode" data-b="litmus" onclick="startQuick()"><b>جولة سريعة</b><span class="lab">Ten questions</span><span class="md">تشوف نتيجة، وتقول السامبل أو تكتب إيه. دقيقتين قبل ما تدخل.</span></button>
+  <button class="mode" data-b="cuso4" onclick="openRef()"><b>أرشيف الريبورتات</b><span class="lab">Thirteen report sheets</span><span class="md">الـ General Scheme كامل لكل سامبل، زي الاسكيما بالحرف.</span></button>
+ </div>
+ <div class="note"><b>دقة المعلومات:</b> كل نتيجة في اللعبة من الاسكيما بتاعتك. السطر اللي الاسكيما سايباه فاضي، اللعبة بتقول إنه مش بيتعمل ومش بتخترع له نتيجة. والرسم بيقرّب شكل الملاحظة، أما المرجع فهو الجمل المكتوبة.</div>
+</section>
+<section class="scr" id="mystery">
+ <div class="hud"><div class="hud-c" id="mCount"></div><div class="meter"><i id="mMeter"></i></div><span class="pill" id="mSteps"></span></div>
+ <div class="bench">
+  <div class="col">
+   <div class="panel"><div id="mStage"></div><div class="live" id="mLive"></div><div class="howto" id="mHow"></div></div>
+   <div class="panel nextP"><div class="ph"><span class="stepno" id="mStepNo">1</span><h3>الخطوة الجاية</h3><span class="lab">Smart choices</span></div><div class="next" id="mNext"></div></div>
+   <details class="panel shelfWrap" id="mShelfD"><summary class="ph"><h3>كل الأدوات</h3><span class="lab">Full reagent shelf</span><span class="sp"></span><span class="dim small">لو عايز تختار بنفسك</span><span class="chev">⌄</span></summary><div class="shelf" id="mShelf"></div><div class="plank"></div>
+   <div class="actions"><button class="btn ghost" onclick="startMystery()" data-ic="redo">سامبل تاني</button></div></details>
+  </div>
+  <div class="col"><div class="panel notebook"><div class="ph"><h3>ورقتك</h3><span class="lab">Your report, live</span></div><div id="mNote"></div></div><div class="panel" id="mBoardWrap"><div class="ph"><h3>لوحة الأدلة</h3><span class="lab">Evidence wall</span><span class="sp"></span><button class="btn ghost sm" id="mOutT" onclick="MY.showOut=!MY.showOut;this.textContent=MY.showOut?'اخفي المشطوبين':'اعرض المشطوبين';document.querySelector('#mBoardWrap').classList.toggle('showOut',MY.showOut)">اعرض المشطوبين</button></div><div class="one" id="mOne">فاضل احتمال واحد. دوس على الكارت بتاعه عشان تأكّد.</div><div class="board" id="mBoard"></div></div></div>
+ </div>
+</section>
+<section class="scr" id="report"><div class="narrow" id="rBody"></div></section>
+<section class="scr" id="free">
+ <div class="panel pick"><h3 style="font-size:17px">اختار السامبل</h3><div class="picker" id="fPick"></div></div>
+ <div class="bench"><div class="col"><div class="panel"><div class="ph ttl" id="fTitle"></div><div id="fStage"></div><div class="howto" id="fHow"></div></div>
+  <div class="panel shelfWrap"><div class="ph"><h3>رف الكواشف</h3><span class="lab">Reagent shelf</span></div><div class="shelf" id="fShelf"></div><div class="plank" style="margin-bottom:14px"></div></div></div>
+  <div class="col"><div class="keyl" id="fKey"></div><div id="fSheet"></div></div></div>
+</section>
+<section class="scr" id="quick"><div class="narrow" id="qBody"></div></section>
+<section class="scr" id="ref"><div class="panel pick"><h3 style="font-size:17px">أرشيف الريبورتات</h3><div class="picker" id="refPick"></div></div><div class="narrow" id="refBody"></div></section>
+</main>
+<div class="ov" id="ov"><div class="modal" id="mbody"></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>/*JS*/</script></body></html>
