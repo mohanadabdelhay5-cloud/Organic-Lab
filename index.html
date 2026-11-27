@@ -292,6 +292,14 @@ details.full{margin-top:18px}details.full>summary{cursor:pointer;color:var(--mut
 .cand{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line2);border-radius:11px;padding:7px 10px;font-size:13.5px;transition:opacity .5s}.cand .dot{width:8px;height:8px}
 .cand.out{opacity:.4;border-color:#1f292e}.cand.out .en{text-decoration:line-through;text-decoration-color:#ff7a6b}.why2{flex-basis:100%;font-size:11.5px;color:#ffb4aa;padding-inline-start:16px}
 @media(max-width:940px){.side:not([open])>summary .lab{display:none}}
+
+.casebar .rsb{margin-inline-start:auto}
+.rsel{display:grid;gap:10px;margin:16px 0 4px}.rsopt{text-align:right;border:1px solid var(--line2);background:var(--s2);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}.rsopt b{font:700 16px var(--fd)}.rsopt span{color:var(--mut);font-size:14px}.rsopt:hover{border-color:var(--ac)}.rsopt.danger{border-color:#ff7a6b55}.rsopt.danger b{color:#ffb4aa}.rsopt.danger[data-sure] {background:#33191a;border-color:var(--bad)}
+.wk{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid #6d97ff55;background:var(--acs);border-radius:18px;padding:14px 16px;margin-bottom:16px}.wk h3{font-size:16px}.wk p{margin:0}.wkc{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.map1{margin:0 0 18px;border:1px solid var(--line);border-radius:22px;background:var(--s1);padding:18px}
+.mrows{display:grid;gap:8px}.mr{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg2);font-size:14.5px}.mr b{font:700 15px var(--fd);min-width:110px;color:#cfdcff}.mr span{border:1px solid var(--line2);border-radius:10px;padding:3px 10px;background:var(--s2)}.mr em{font:600 14px var(--fe);font-style:normal;color:var(--ink)}
+[hidden]{display:none!important}
+.wk>*{min-width:0}.wkc{min-width:0}.mr span{max-width:100%}
 </style></head><body>
 <header class="top"><button class="brand" onclick="go('home')" aria-label="الرئيسية"><span class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M12 4h8M13.5 4v8L6.5 25a2.6 2.6 0 0 0 2.3 3.8h14.4a2.6 2.6 0 0 0 2.3-3.8L18.5 12V4" stroke="#6d97ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.2 21h13.6l2.3 4.2a2.6 2.6 0 0 1-2.3 3.6H9.2a2.6 2.6 0 0 1-2.3-3.6z" fill="#9b7bff" opacity=".55"/></svg></span><span class="bt"><small>The Organic Lab</small><span>بنش التعرّف</span></span></button>
 <nav class="nav"><button data-go="home" class="on" data-ic="home"><span>الرئيسية</span></button><button data-go="mystery" data-ic="target"><span>سامبل مجهول</span></button><button data-go="free" data-ic="flask"><span>المعمل الحر</span></button><button data-go="quick" data-ic="bolt"><span>جولة سريعة</span></button><button data-go="ref" data-ic="doc"><span>الأرشيف</span></button></nav>
@@ -306,12 +314,19 @@ details.full{margin-top:18px}details.full>summary{cursor:pointer;color:var(--mut
   <div class="row"><button class="btn pri" id="startBtn" onclick="startMystery()" data-ic="target"> ابدأ الرحلة: 13 مجهول</button><button class="btn" onclick="openFree()" data-ic="flask">المعمل الحر</button></div>
   <div class="rackline" id="rack"></div><div class="rk-txt" id="progTxt"></div><button class="btn soft" id="certBtn" hidden onclick="cert()" style="margin-top:12px">شهادة جاهز للامتحان</button></div>
   <div class="heroScene" id="heroScene"></div></div>
+ <div id="weak"></div>
  <section class="how"><div class="howh"><h2>إزاي بتلعب؟</h2><span class="lab">Four steps, two minutes</span><button class="btn ghost" onclick="tour(0)">شوف الجولة</button></div>
  <div class="steps">
   <div class="stp"><b>1</b><h3>13 مجهول ورا بعض</h3><p>كل حالة أنبوبة فيها سامبل، وكل ما تكمّل المستوى بيعلى لحد ما يبقى زي الامتحان.</p></div>
   <div class="stp"><b>2</b><h3>اعمل التجربة</h3><p>اللعبة بتقولك التجربة الجاية وبتتعمل إزاي، وانت تدوس «اعمل التجربة». وفي المستويات الأعلى انت اللي بتختار.</p></div>
   <div class="stp"><b>3</b><h3>شوف واكتب</h3><p>النتيجة على البنش، والجملة اللي هتكتبها في الورقة، وسببها.</p></div>
   <div class="stp"><b>4</b><h3>مين السامبل؟</h3><p>الاحتمالات بتتشطب لوحدها. لما يفضل واحد، تقول اسمه، وتكتب سطور الريبورت.</p></div>
+ </div></section>
+ <section class="map1"><div class="howh"><h2>الخريطة في سطر</h2><span class="lab">The whole scheme at a glance</span></div>
+ <div class="mrows">
+  <div class="mr"><b>سايل</b><span>تقيل ← <em>Glycerol</em></span><span>مش بيختلط بالمية، تفاح ← <em>Ethyl acetate</em></span><span>فوران مع Na₂CO₃، خل ← <em>Acetic acid</em></span><span>من غير فوران، نفّاذة ← <em>Formaldehyde</em></span></div>
+  <div class="mr"><b>صلب بيدوب</b><span>مخضر ← <em>Aniline sulphate</em></span><span>حمضي، FeCl₃ + سخن أصفر غامق ← <em>Citric acid</em></span><span>متعادل، FeCl₃ بنفسجي ← <em>Sod. salicylate</em></span><span>متعادل، FeCl₃ راسب بيج ← <em>Sod. benzoate</em></span><span>متعادل، FeCl₃ أصفر ليموني ← <em>Amm. oxalate</em></span><span>متعادل، FeCl₃ ولا حاجة ← <em>Glucose</em></span></div>
+  <div class="mr"><b>صلب مش بيدوب</b><span>مش بيدوب في Na₂CO₃ ← <em>Starch</em></span><span>فوران، FeCl₃ بنفسجي ← <em>Salicylic acid</em></span><span>فوران، من غير بنفسجي ← <em>Phthalic acid</em></span></div>
  </div></section>
  <div class="modes">
   <button class="mode feat" data-b="fecl3" onclick="startMystery()"><b>رحلة الـ 13 مجهول</b><span class="lab">Three levels</span><span class="md">13 حالة ورا بعض، وكل مستوى أصعب من اللي قبله: تدريب، وبعدين متوسط، وبعدين زي الامتحان. تخلّص حالة، تكتب سطورها، وتدخل على اللي بعدها.</span></button>
@@ -322,7 +337,7 @@ details.full{margin-top:18px}details.full>summary{cursor:pointer;color:var(--mut
  <div class="note"><b>دقة المعلومات:</b> كل نتيجة في اللعبة من الاسكيما بتاعتك. السطر اللي الاسكيما سايباه فاضي، اللعبة بتقول إنه مش بيتعمل ومش بتخترع له نتيجة. والرسم بيقرّب شكل الملاحظة، أما المرجع فهو الجمل المكتوبة.</div>
 </section>
 <section class="scr" id="mystery">
- <div class="casebar"><div class="caseinfo" id="mCase"></div><div id="mStrip"></div></div>
+ <div class="casebar"><div class="caseinfo" id="mCase"></div><div id="mStrip"></div><button class="btn ghost sm rsb" onclick="askReset()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>Reset</button></div>
  <div class="mx">
   <div class="mxCard" id="mCard">
    <div class="mxHead"><span class="stepn" id="mStep">خطوة 1</span><span class="left" id="mLeft"></span><span class="dots" id="mDots"></span></div>
@@ -612,7 +627,7 @@ const DEMO=[["sal","fecl3","Sodium salicylate","FeCl₃ → violet"],["ace","nac
 function demo(){const el=$("#heroScene");if(!el||!$("#home").classList.contains("on"))return;const [s,t,n,c]=DEMO[demoI++%DEMO.length];el.innerHTML=VIS.render(OUT[R[s][t]].v,{pour:!!DROPC[t],drop:DROPC[t]})+`<div class="cap"><b>${n}</b><span class="lab" style="color:var(--ink)">${c}</span></div>`}
 function renderHome(){if(!renderHome.t){demo();renderHome.t=setInterval(demo,3200)}
  {const C=camp();const b=$("#startBtn");if(b)b.lastChild.textContent=C.i===0?" ابدأ الرحلة: 13 مجهول":C.i>=13?" شوف نتيجة رحلتك":` كمّل: حالة ${C.i+1} من 13`}const m=STORE.d.mastered;$$(".mode[data-b]").forEach(m=>{if(!m.querySelector(".bot"))m.insertAdjacentHTML("afterbegin",BOT(m.dataset.b))});$("#rack").innerHTML=ORDER.map(s=>`<span class="vial ${m[s]?"m":""}" style="--c:${CAP[s]}" title="${SAMPLES[s].n}"><i></i></span>`).join("");
- const n=Object.keys(m).length;$("#prog").innerHTML=`<b>${n}</b> / 13 أتقنتهم`;$("#certBtn").hidden=n<13&&!(STORE.d.camp&&STORE.d.camp.i>=13);$("#progTxt").textContent=n?`أتقنت ${n} سامبل من 13`:"لسه مبدأتش: أول سامبل تتقنه هينوّر هنا";}
+ const n=Object.keys(m).length;$("#prog").innerHTML=`<b>${n}</b> / 13 أتقنتهم`;renderWeak();$("#certBtn").hidden=n<13&&!(STORE.d.camp&&STORE.d.camp.i>=13);$("#progTxt").textContent=n?`أتقنت ${n} سامبل من 13`:"لسه مبدأتش: أول سامبل تتقنه هينوّر هنا";}
 /* ================= LIVE REPORT (writes itself as you test) ================= */
 const NB=[["look","Condition / Colour"],["smell","Odor"],["water","H₂O"],["litmus","Litmus paper"],["cuso4","Anhydrous CuSO₄"],["alk","NaOH / Na₂CO₃ / HCl"],["sodaC","Sodalime, cold"],["sodaH","Sodalime, hot"],["naco3","Action of Na₂CO₃"],["fecl3","Action of FeCl₃"],["elem","Element test"]];
 function notebookHTML(s,done,fresh){const rows=NB.filter(([t])=>done.includes(t)).map(([t,l])=>{const o=t==="look"?{w:`x: ${SAMPLES[s].form} · x: ${SAMPLES[s].col}`}:OUT[R[s][t]];let w=o.w.startsWith("(")?"— leave blank —":o.w.replace(/(^|· )[^·:]+?:\s*/g,"$1");return `<div class="nr ${t===fresh?"new":""}"><span class="nl">${l}</span><span class="nv">${w}</span></div>`}).join("");
@@ -646,6 +661,12 @@ function startMystery(force){closeModal();let s=force,ci=null;
  Object.assign(MY,{s,ci,lv,obs:[],done:[],cands:[...ORDER],hints:0,wrong:0,last:null,hint:null,solved:false,trail:[],score:null,showOut:false,code:ci===null?"#"+Math.floor(100+Math.random()*900):"#"+String(ci+1).padStart(2,"0")});
  MY.phase="pick";MY.nameOpts=null;go("mystery");drawMystery();
  if(ci!==null&&LV.some(l=>l.from===ci)&&ci>0)setTimeout(()=>modal(`<div class="mhead"><div class="ring" style="--c:#6d97ff">${I("bolt")}</div><span class="lab">Level ${lv.n} · ${lv.en}</span><h2>مستوى جديد: ${lv.name}</h2><p class="muted" style="margin-top:8px">${lv.desc}</p></div><div class="row" style="justify-content:center"><button class="btn pri" onclick="closeModal()">يلا ${I("arrow")}</button></div>`),350)}
+function askReset(){modal(`<div class="mhead"><div class="ring" style="--c:#ff7a6b">${I("redo")}</div><span class="lab">Reset</span><h2>تبدأ من الأول؟</h2><p class="muted" style="margin-top:8px">اختار اللي عايز تعيده:</p></div>
+ <div class="rsel"><button class="rsopt" id="rsCase"><b>الحالة دي بس</b><span>تبدأ نفس السامبل المجهول من أول خطوة، ورحلتك زي ما هي.</span></button>
+ <button class="rsopt danger" id="rsAll"><b>الرحلة كلها</b><span>بيمسح تقدّمك في الـ 13 حالة ونجومها، ويبدأ رحلة جديدة بترتيب جديد.</span></button></div>
+ <div class="row" style="justify-content:center"><button class="btn ghost" onclick="closeModal()">إلغاء</button></div>`);
+ $("#rsCase").onclick=()=>{closeModal();const s=MY.s,ci=MY.ci;if(ci===null)startMystery(s);else{STORE.d.camp.i=ci;startMystery()}toast("بدأت الحالة من الأول.")};
+ $("#rsAll").onclick=()=>{const b=$("#rsAll");if(!b.dataset.sure){b.dataset.sure="1";b.querySelector("b").textContent="متأكد؟ دوس تاني عشان تمسح";return}STORE.d.camp=null;STORE.d.mastered={};STORE.d.miss={};STORE.save();closeModal();startMystery();toast("بدأت رحلة جديدة من الحالة 1.")}}
 function campStrip(){const C=camp();return `<div class="cstrip">${C.order.map((s,i)=>{const r=C.res[i];return `<span class="cv ${r?"done":""} ${i===MY.ci?"cur":""}" style="--c:${r?CAP[s]:"#3a474e"}" title="${r?SAMPLES[s].n:"حالة "+(i+1)}"><i></i></span>`}).join("")}</div>`}
 function trailHTML(big){if(!MY.trail.length)return "";return `<div class="trail ${big?"big":""}"><b>13</b>${MY.trail.map(([t,n])=>`<i title="${T(t).t}">${I(t)}</i><b class="${n===1?"one":""}">${n}</b>`).join("")}</div>`}
 
@@ -697,7 +718,7 @@ function runMystery(t,btn){if(MY.solved||MY.busy)return;
   o.v.type==="bubbles"?SND.bub():SND.glass();drawMystery();roll($("#mLeft b"),prev.length,MY.cands.length);$("#mCard").scrollIntoView({behavior:"smooth",block:"start"})})}
 function hintMystery(){const b=Engine.best(MY.cands,MY.done);if(!b)return;MY.hint=b;MY.hints++;drawMystery();toast(`جرّب <b>${T(b).t}</b>: ${WHYNOW[b]}`,"tip",4200)}
 function guess(s,btn){if(MY.solved)return;if(s===MY.s){btn.classList.add("ok");setTimeout(win,500);return}
- MY.wrong++;SND.bad();btn.classList.add("no");const r=Engine.reason(s,MY.obs);$("#nFb").innerHTML=`<div class="why fb r">${I("x")}<span>${r?`لأ. ${E(SAMPLES[s].n)} في <b>${T(r.t).t}</b> بيدي «${OUT[r.theirs].see}»، وانت شفت «${OUT[r.seen].see}».`:"لأ."}</span></div>`}
+ MY.wrong++;SND.bad();btn.classList.add("no");const r=Engine.reason(s,MY.obs);if(r){STORE.d.miss=STORE.d.miss||{};STORE.d.miss[r.t]=(STORE.d.miss[r.t]||0)+1;STORE.save()}$("#nFb").innerHTML=`<div class="why fb r">${I("x")}<span>${r?`لأ. ${E(SAMPLES[s].n)} في <b>${T(r.t).t}</b> بيدي «${OUT[r.theirs].see}»، وانت شفت «${OUT[r.seen].see}».`:"لأ."}</span></div>`}
 function win(){MY.solved=true;SND.win();drawMystery();const par=Engine.par(MY.s),n=MY.done.length;MY.score={n,par};
  setTimeout(()=>modal(`<div class="mhead"><div class="ring" style="--c:${CAP[MY.s]}">${I("check")}</div><span class="lab">${MY.ci===null?"Identified":"Case "+(MY.ci+1)+" of 13 · identified"}</span><h2>${E(SAMPLES[MY.s].n)}</h2><p class="muted">${SAMPLES[MY.s].ar} · ${KEY[MY.s]}</p></div>
  ${trailHTML(true)}<p class="cap2">عدد الاحتمالات اللي فضلت بعد كل تجربة</p>
@@ -712,13 +733,16 @@ function lineOptions(s,t){
  if(t==="form"){const right=SAMPLES[s].form,others=[...new Set(ORDER.map(x=>SAMPLES[x].form))].filter(f=>f!==right&&(SAMPLES[s].grp==="L")===(f.startsWith("Liquid")));return shuffle([right,...shuffle(others).slice(0,2)]).map(w=>({w:"Condition: "+w,ok:w===right,why:FORMWHY[s],ar:false}))}
  if(t==="col"){const right=SAMPLES[s].col,pool=["White","Colorless","Pale green (white-green)"].filter(c=>c!==right);return shuffle([right,...pool]).map(w=>({w:"Colour: "+w,ok:w===right,why:s==="ani"?"الأنيلين سلفات هو الوحيد اللي لونه مخضر.":SAMPLES[s].grp==="L"?"كل السوايل شفافة (Colorless).":"كل الصلب أبيض، ما عدا الأنيلين سلفات.",ar:false}))}
  const right=R[s][t];const others=[...new Set(ORDER.map(x=>R[x][t]))].filter(k=>k!==right&&OUT[k].w!==OUT[right].w);
- return shuffle([right,...shuffle(others).slice(0,2)]).map(k=>({w:OUT[k].w,ok:k===right,why:OUT[right].why,ar:OUT[k].w.startsWith("(")}))}
+ let opts=[right,...shuffle(others).slice(0,2)].map(k=>({w:OUT[k].w,ok:k===right,why:OUT[right].why,ar:OUT[k].w.startsWith("(")}));
+ const rw=OUT[right].w;if(rw.includes(" · Comment: ")&&Math.random()<.5){opts[opts.length-1]={w:rw.split(" · Comment: ")[0]+" · Comment: It may be "+SAMPLES[s].n,ok:false,ar:false,trap:1,why:OUT[right].why}}
+ return shuffle(opts)}
+const TRAPWHY="<b>فخ مشهور:</b> الـ Comment بيوصف اللي التجربة دي لوحدها بتقوله، مش اسم السامبل. اسم السامبل مكانه بين القوسين في أول الورقة.";
 function startReport(){closeModal();RP.s=MY.s;RP.i=0;RP.ok=0;RP.miss=[];const FULL=[["form","1 · Condition"],["col","2 · Colour"],...LINES.slice(1)];let ls;if(MY.lv&&MY.lv.n===3)ls=FULL;else{ls=LINES.filter(([t])=>MY.done.includes(t)&&t!=="look");if(ls.length>5)ls=ls.slice(-5);ls=[["form","1 · Condition"],...ls]}RP.full=ls.length===FULL.length;RP.lines=ls.map(([t,l])=>({t,l,opts:lineOptions(RP.s,t)}));go("report");drawReport()}
 function drawReport(){const L=RP.lines[RP.i];if(!L)return finishReport();
  $("#rBody").innerHTML=`<div class="qhead"><div><span class="lab">Report sheet</span><h2>${E(SAMPLES[RP.s].n)}</h2></div><span class="pill">سطر ${RP.i+1} من ${RP.lines.length}</span></div><div class="bar"><i style="width:${RP.i/RP.lines.length*100}%"></i></div>
  <div class="rq"><div class="rl">${L.l}</div><div class="rh">${RP.full&&RP.i===0?"مستوى الامتحان: هتكتب الورقة كاملة، كل السطور، زي المعمل بالظبط. ":""}اختار الجملة اللي هتكتبها في السطر ده. ولو السطر بيتساب فاضي، اختار ده.</div>${L.opts.map((o,j)=>`<button class="opt ${o.ar?"ar":""}" data-j="${j}">${o.w}</button>`).join("")}</div><div id="rFb"></div>`;
- $$("#rBody .opt").forEach(b=>b.onclick=()=>{if($("#rBody .opt.ok"))return;const o=L.opts[+b.dataset.j];$$("#rBody .opt").forEach((x,j)=>{if(L.opts[j].ok)x.classList.add("ok")});if(!o.ok){b.classList.add("no");SND.bad();RP.miss.push(L.t)}else{RP.ok++;SND.click()}
-  $("#rFb").innerHTML=`<div class="why fb ${o.ok?"g":"r"}">${I(o.ok?"check":"x")}<span>${L.opts.find(x=>x.ok).why}</span></div><button class="btn pri" id="rNext">${RP.i+1<RP.lines.length?"السطر اللي بعده":"خلّص الريبورت"} ${I("arrow")}</button>`;$("#rNext").onclick=()=>{RP.i++;drawReport()}})}
+ $$("#rBody .opt").forEach(b=>b.onclick=()=>{if($("#rBody .opt.ok"))return;const o=L.opts[+b.dataset.j];$$("#rBody .opt").forEach((x,j)=>{if(L.opts[j].ok)x.classList.add("ok")});if(!o.ok){b.classList.add("no");SND.bad();RP.miss.push(L.t);STORE.d.miss=STORE.d.miss||{};STORE.d.miss[L.t]=(STORE.d.miss[L.t]||0)+1;STORE.save()}else{RP.ok++;SND.click()}
+  $("#rFb").innerHTML=`<div class="why fb ${o.ok?"g":"r"}">${I(o.ok?"check":"x")}<span>${o.trap?TRAPWHY+"<br>":""}${L.opts.find(x=>x.ok).why}</span></div><button class="btn pri" id="rNext">${RP.i+1<RP.lines.length?"السطر اللي بعده":"خلّص الريبورت"} ${I("arrow")}</button>`;$("#rNext").onclick=()=>{RP.i++;drawReport()}})}
 function finishReport(){const pct=Math.round(RP.ok/RP.lines.length*100),s=RP.s,n=MY.score?MY.score.n:0,par=MY.score?MY.score.par:0;
  const stars=(pct>=50?1:0)+(pct>=80?1:0)+((pct>=50&&MY.score&&n<=par+1&&MY.wrong===0)?1:0);
  if(pct>=80)STORE.d.mastered[s]=1;STORE.d.solved++;STORE.d.best[s]=Math.min(STORE.d.best[s]||99,n||99);
@@ -759,11 +783,16 @@ function drawFree(){const s=FB.s;$("#fTitle").innerHTML=`<span class="dot" style
  $("#fShelf").innerHTML=shelfHTML(FB.done,null);$("#fHow").innerHTML=FB.last?`<span class="hh">${I("hand")} اتعملت إزاي</span>${T(FB.last).how}`:"";
  $$("#fShelf .tool").forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(!Engine.ok(t,FB.done)&&!FB.done.includes(t)){toast(NEEDWHY[t],"warn");SND.bad();return}if(FB.busy)return;const go2=()=>{FB.busy=false;if(!FB.done.includes(t)){FB.done.push(t);FB.anim=true}FB.last=t;OUT[R[s][t]].v.type==="bubbles"?SND.bub():SND.glass();drawFree();if(window.innerWidth<900)$("#fStage").scrollIntoView({behavior:"smooth",block:"start"})};if(FB.done.includes(t)){go2();return}FB.busy=true;SND.click();fly(b,$("#fStage"),go2)});
  $("#fKey").innerHTML=`<b>تعرفه من:</b> ${KEY[s]}`;$("#fSheet").innerHTML=sheetHTML(s);}
+/* ================= WEAK SPOTS ================= */
+const LNAME=t=>t==="form"?"Condition":t==="col"?"Colour":T(t).en;
+function weakList(){const m=STORE.d.miss||{};return Object.entries(m).filter(([,n])=>n>0).sort((x,y)=>y[1]-x[1]).slice(0,4)}
+function renderWeak(){const el=$("#weak");if(!el)return;const w=weakList();
+ el.innerHTML=w.length?`<div class="wk"><div><h3>أكتر حاجات بتغلط فيها</h3><p class="muted small">اللعبة بتسجّل غلطاتك، والجولة السريعة بتركّز عليها.</p></div><div class="wkc">${w.map(([t,n])=>`<span class="pill"><b>${n}×</b> ${LNAME(t)}</span>`).join("")}</div><button class="btn soft" onclick="startQuick(1)">${I("bolt")} جولة على غلطاتي</button></div>`:""}
 /* ================= MODE 3: QUICK ================= */
 const QK={};
-function makeQ(){const ty=["which","write","result","form"][Math.floor(Math.random()*4)];
+function makeQ(){const ty=QK.focus?["which","write","result"][Math.floor(Math.random()*3)]:["which","write","result","form"][Math.floor(Math.random()*4)];
  if(ty==="form"){const s=ORDER.filter(x=>SAMPLES[x].grp!=="L")[Math.floor(Math.random()*9)];const opts=lineOptions(s,"form");return {vis:OUT[R[s].look].v,q:`السامبل ${E(SAMPLES[s].n)}: هتكتب إيه في سطر <b>Condition</b>؟`,opts:opts.map(o=>({h:o.w,ok:o.ok,en:1})),why:FORMWHY[s]}}const valid=[];
- ORDER.forEach(s=>TESTS.forEach(t=>{const k=R[s][t.id];if(!OUT[k].na&&!(t.id==="smell"&&k==="odorless"))valid.push([s,t.id])}));
+ ORDER.forEach(s=>TESTS.forEach(t=>{if(QK.focus&&!QK.focus.includes(t.id))return;const k=R[s][t.id];if(!OUT[k].na&&!(t.id==="smell"&&k==="odorless"))valid.push([s,t.id])}));if(!valid.length)ORDER.forEach(s=>TESTS.forEach(t=>{const k=R[s][t.id];if(!OUT[k].na)valid.push([s,t.id])}));
  for(let tries=0;tries<80;tries++){const [s,t]=valid[Math.floor(Math.random()*valid.length)];const k=R[s][t];
   if(ty==="which"){const same=ORDER.filter(x=>R[x][t]===k),diff=ORDER.filter(x=>R[x][t]!==k);if(same.length>2||diff.length<3)continue;const right=same[Math.floor(Math.random()*same.length)];const opts=shuffle([right,...shuffle(diff).slice(0,3)]);
    return {vis:OUT[k].v,t,q:`عملت <b>${T(t).t}</b> وشفت: «${OUT[k].see}». مين من دول ممكن يكون السامبل؟`,opts:opts.map(x=>({h:E(SAMPLES[x].n),ok:x===right,en:1})),why:`${E(SAMPLES[right].n)}: ${KEY[right]}`}}
@@ -771,7 +800,8 @@ function makeQ(){const ty=["which","write","result","form"][Math.floor(Math.rand
   if(ty==="write")return {vis:OUT[k].v,t,q:`في <b>${T(t).t}</b> شفت: «${OUT[k].see}». هتكتب إيه في الورقة؟`,opts:opts.map(x=>({h:OUT[x].w,ok:x===k,en:1})),why:OUT[k].why};
   return {vis:null,q:`السامبل ${E(SAMPLES[s].n)}: إيه اللي هتشوفه في <b>${T(t).t}</b>؟`,opts:opts.map(x=>({h:OUT[x].see,ok:x===k})),why:OUT[k].why}}
  return makeQ()}
-function startQuick(){QK.i=0;QK.ok=0;QK.n=10;QK.q=makeQ();go("quick");drawQuick()}
+function startQuick(focus){QK.focus=focus?weakList().map(x=>x[0]).filter(t=>TESTS.some(T0=>T0.id===t)):null;if(QK.focus&&!QK.focus.length)QK.focus=null;QK.i=0;QK.ok=0;QK.n=10;QK.q=makeQ();go("quick");drawQuick()}
+window.askReset=()=>askReset();
 function drawQuick(){if(QK.i>=QK.n){const p=QK.ok;STORE.d.quick=Math.max(STORE.d.quick||0,p);STORE.save();SND.win();const st=p>=9?3:p>=7?2:p>=5?1:0;
   $("#qBody").innerHTML=`<div class="mhead"><div class="stars">${[0,1,2].map(i=>`<span class="${i<st?"on":""}">★</span>`).join("")}</div><span class="lab">Drill complete</span><h2>${p} من ${QK.n}</h2><p class="muted">${p>=8?"انت فاهم الملاحظات كويس.":"راجع السامبلات في المعمل الحر، وارجع جرّب تاني."}</p><div class="row" style="justify-content:center"><button class="btn pri" onclick="startQuick()">${I("redo")} جولة تانية</button><button class="btn" onclick="go('home')">${I("home")} الرئيسية</button></div></div>`;return}
  const Q=QK.q;$("#qBody").innerHTML=`<div class="qhead"><div><span class="lab">Quick drill</span><h2>سؤال ${QK.i+1}</h2></div><span class="pill">${QK.ok} صح</span></div><div class="bar"><i style="width:${QK.i/QK.n*100}%"></i></div>
@@ -812,6 +842,6 @@ function boot(){STORE.load();try{SND.on=localStorage.getItem("organic-lab-snd")=
  let seen=null;try{seen=localStorage.getItem("organic-lab-tour")}catch(e){}if(!seen)setTimeout(()=>tour(0),500)}
 boot();
 
-Object.assign(window,{go,startMystery,openFree,startQuick,openRef,hintMystery,startReport,closeModal,toast,MY,FB,QK,RP,drawFree,Engine,tour,endTour,cert,STORE,camp,campDone,drawMystery});
+Object.assign(window,{go,startMystery,openFree,startQuick,openRef,hintMystery,startReport,closeModal,toast,MY,FB,QK,RP,drawFree,Engine,tour,endTour,cert,STORE,camp,campDone,drawMystery,askReset});
  if(innerWidth<940){const a=document.querySelector('#mNoteD'),b=document.querySelector('#mCandD');if(a)a.open=false;if(b)b.open=false}
 }</script></body></html>

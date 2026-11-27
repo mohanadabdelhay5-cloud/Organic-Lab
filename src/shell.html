@@ -16,12 +16,19 @@
   <div class="row"><button class="btn pri" id="startBtn" onclick="startMystery()" data-ic="target"> ابدأ الرحلة: 13 مجهول</button><button class="btn" onclick="openFree()" data-ic="flask">المعمل الحر</button></div>
   <div class="rackline" id="rack"></div><div class="rk-txt" id="progTxt"></div><button class="btn soft" id="certBtn" hidden onclick="cert()" style="margin-top:12px">شهادة جاهز للامتحان</button></div>
   <div class="heroScene" id="heroScene"></div></div>
+ <div id="weak"></div>
  <section class="how"><div class="howh"><h2>إزاي بتلعب؟</h2><span class="lab">Four steps, two minutes</span><button class="btn ghost" onclick="tour(0)">شوف الجولة</button></div>
  <div class="steps">
   <div class="stp"><b>1</b><h3>13 مجهول ورا بعض</h3><p>كل حالة أنبوبة فيها سامبل، وكل ما تكمّل المستوى بيعلى لحد ما يبقى زي الامتحان.</p></div>
   <div class="stp"><b>2</b><h3>اعمل التجربة</h3><p>اللعبة بتقولك التجربة الجاية وبتتعمل إزاي، وانت تدوس «اعمل التجربة». وفي المستويات الأعلى انت اللي بتختار.</p></div>
   <div class="stp"><b>3</b><h3>شوف واكتب</h3><p>النتيجة على البنش، والجملة اللي هتكتبها في الورقة، وسببها.</p></div>
   <div class="stp"><b>4</b><h3>مين السامبل؟</h3><p>الاحتمالات بتتشطب لوحدها. لما يفضل واحد، تقول اسمه، وتكتب سطور الريبورت.</p></div>
+ </div></section>
+ <section class="map1"><div class="howh"><h2>الخريطة في سطر</h2><span class="lab">The whole scheme at a glance</span></div>
+ <div class="mrows">
+  <div class="mr"><b>سايل</b><span>تقيل ← <em>Glycerol</em></span><span>مش بيختلط بالمية، تفاح ← <em>Ethyl acetate</em></span><span>فوران مع Na₂CO₃، خل ← <em>Acetic acid</em></span><span>من غير فوران، نفّاذة ← <em>Formaldehyde</em></span></div>
+  <div class="mr"><b>صلب بيدوب</b><span>مخضر ← <em>Aniline sulphate</em></span><span>حمضي، FeCl₃ + سخن أصفر غامق ← <em>Citric acid</em></span><span>متعادل، FeCl₃ بنفسجي ← <em>Sod. salicylate</em></span><span>متعادل، FeCl₃ راسب بيج ← <em>Sod. benzoate</em></span><span>متعادل، FeCl₃ أصفر ليموني ← <em>Amm. oxalate</em></span><span>متعادل، FeCl₃ ولا حاجة ← <em>Glucose</em></span></div>
+  <div class="mr"><b>صلب مش بيدوب</b><span>مش بيدوب في Na₂CO₃ ← <em>Starch</em></span><span>فوران، FeCl₃ بنفسجي ← <em>Salicylic acid</em></span><span>فوران، من غير بنفسجي ← <em>Phthalic acid</em></span></div>
  </div></section>
  <div class="modes">
   <button class="mode feat" data-b="fecl3" onclick="startMystery()"><b>رحلة الـ 13 مجهول</b><span class="lab">Three levels</span><span class="md">13 حالة ورا بعض، وكل مستوى أصعب من اللي قبله: تدريب، وبعدين متوسط، وبعدين زي الامتحان. تخلّص حالة، تكتب سطورها، وتدخل على اللي بعدها.</span></button>
@@ -32,7 +39,7 @@
  <div class="note"><b>دقة المعلومات:</b> كل نتيجة في اللعبة من الاسكيما بتاعتك. السطر اللي الاسكيما سايباه فاضي، اللعبة بتقول إنه مش بيتعمل ومش بتخترع له نتيجة. والرسم بيقرّب شكل الملاحظة، أما المرجع فهو الجمل المكتوبة.</div>
 </section>
 <section class="scr" id="mystery">
- <div class="casebar"><div class="caseinfo" id="mCase"></div><div id="mStrip"></div></div>
+ <div class="casebar"><div class="caseinfo" id="mCase"></div><div id="mStrip"></div><button class="btn ghost sm rsb" onclick="askReset()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>Reset</button></div>
  <div class="mx">
   <div class="mxCard" id="mCard">
    <div class="mxHead"><span class="stepn" id="mStep">خطوة 1</span><span class="left" id="mLeft"></span><span class="dots" id="mDots"></span></div>
